@@ -8,15 +8,15 @@ export function TimelineSection() {
   return (
     <section id="alur" className="relative bg-[#05070B] py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div>
           <span className="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-300">
             Alur Seleksi &amp; Timeline
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
             Proses transparan dari{' '}
             <span className="text-gradient-gb">pendaftaran hingga hari pertama</span>
           </h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">
+          <p className="mt-3 max-w-4xl text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
             Empat tahapan seleksi yang ringkas dengan jadwal pasti agar kamu
             bisa bersiap tanpa ketidakpastian.
           </p>
@@ -84,10 +84,11 @@ export function TimelineSection() {
             <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
             <p className="text-sm leading-relaxed text-slate-300">
               <strong className="font-semibold text-white">
-                Komitmen Tanpa Ghosting:
+                Seleksi Bahasa Indonesia &amp; Terbuka Nasional:
               </strong>{' '}
-              Setiap pendaftar akan menerima pembaruan status lamaran melalui
-              email maksimal 7 hari kerja setelah pendaftaran ditutup.
+              Seluruh tahapan seleksi Growthernship dijalankan secara daring
+              sehingga pelajar maupun mahasiswa dari seluruh Indonesia dapat
+              mengikutinya dengan mudah.
             </p>
           </div>
           <a

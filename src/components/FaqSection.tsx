@@ -23,9 +23,9 @@ export function FaqSection() {
                 Hal yang sering ditanyakan{' '}
                 <span className="text-gradient-gb">calon intern</span>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-                Masih bingung soal syarat semester, sistem kerja hybrid/remote,
-                atau administrasi kampus? Temukan jawabannya di samping.
+              <p className="mt-4 text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
+                Masih bingung soal syarat pendaftaran, sistem kerja 100% WFH,
+                atau fasilitas Growthernship? Temukan jawabannya di samping.
               </p>
 
               <div className="mt-6 rounded-2xl border border-white/10 bg-[#0B1019] p-5">

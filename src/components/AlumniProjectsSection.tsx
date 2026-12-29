@@ -9,17 +9,17 @@ export function AlumniProjectsSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Part 1: Alumni Testimonials */}
-        <div className="max-w-2xl">
+        <div>
           <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             Cerita Alumni &amp; Cuplikan Proyek
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
             Pengalaman mereka yang{' '}
-            <span className="text-gradient-gb">memulai dari sini</span>
+            <span className="text-gradient-gb">bertumbuh di Growthernship</span>
           </h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">
+          <p className="mt-3 max-w-4xl text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
             Simak cerita alumni dari batch sebelumnya serta cuplikan proyek
-            nyata yang mereka rilis selama periode magang.
+            nyata lintas departemen yang dikerjakan secara WFH.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export function AlumniProjectsSection() {
               </h3>
             </div>
             <span className="font-mono text-xs text-slate-400">
-              Batch 2025 – 2026 Highlights
+              Growthernship Highlights
             </span>
           </div>
 

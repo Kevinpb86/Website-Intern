@@ -7,12 +7,12 @@ import {
   Laptop,
   MapPin,
   Sparkles,
-  Users,
   Wallet,
 } from 'lucide-react';
 import ygMark from '../assets/yg-mark.png';
 import {
   ALUMNI_STORIES,
+  HERO_METRICS,
   INTERNSHIP_POSITIONS,
   PROGRAM_CONFIG,
 } from '../data/internshipData';
@@ -23,43 +23,39 @@ interface HeroSectionProps {
   onSelectTrack: (track: TrackCategory) => void;
 }
 
-const COMPACT_METRICS = [
-  { label: 'Divisi', value: '6 Role' },
-  { label: 'Kompensasi', value: 'Rp 3,5–4 Jt' },
-  { label: 'Bimbingan', value: '1-on-1 Mentor' },
-  { label: 'Konversi', value: '78% Full-Time' },
-];
-
-const TRACK_CARDS: {
+const DEPARTMENT_CARDS: {
   track: Exclude<TrackCategory, 'Semua'>;
   shortLabel: string;
-  quota: number;
-  fillPercent: string;
+  roleCountLabel: string;
   tags: string[];
   accentType: 'blue' | 'emerald';
 }[] = [
   {
-    track: 'Engineering',
-    shortLabel: 'Frontend & Backend',
-    quota: 4,
-    fillPercent: '82%',
-    tags: ['React', 'Node.js', 'SQL'],
+    track: 'IT',
+    shortLabel: 'Web, FE/BE, SysAdmin & Data',
+    roleCountLabel: '3 Jalur',
+    tags: ['Web Dev', 'Back-End', 'Data'],
     accentType: 'blue',
   },
   {
-    track: 'Design & Product',
-    shortLabel: 'UI/UX & Product Mgmt',
-    quota: 3,
-    fillPercent: '68%',
-    tags: ['Figma', 'PRD', 'Riset'],
+    track: 'Marketing',
+    shortLabel: 'Desain, Video, Content & Partner',
+    roleCountLabel: '3 Jalur',
+    tags: ['Design', 'CapCut', 'Threads'],
     accentType: 'emerald',
   },
   {
-    track: 'Data & Growth',
-    shortLabel: 'Data & Content Growth',
-    quota: 3,
-    fillPercent: '68%',
-    tags: ['Analytics', 'SEO', 'SQL'],
+    track: 'HR',
+    shortLabel: 'Talent Acq, L&D & Generalist',
+    roleCountLabel: '2 Jalur',
+    tags: ['Recruit', 'Branding', 'L&D'],
+    accentType: 'emerald',
+  },
+  {
+    track: 'Operations & Finance',
+    shortLabel: 'Event, Community, Admin & Finance',
+    roleCountLabel: '1 Jalur',
+    tags: ['Event', 'Community', 'Finance'],
     accentType: 'blue',
   },
 ];
@@ -103,38 +99,45 @@ export function HeroSection({
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Crisp Editorial Pitch */}
+          {/* Left Column */}
           <div className="lg:col-span-6">
-            {/* Dual-Tone Status Pill */}
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] py-1 pr-3.5 pl-1.5 backdrop-blur-md">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </span>
-                BATCH 1 &bull; 2027
+                GROWTHERNSHIP
               </span>
               <span className="font-mono text-[11px] text-slate-300">
-                Pendaftaran {PROGRAM_CONFIG.registrationWindow}
+                {PROGRAM_CONFIG.brandName} &bull; 100% WFH
               </span>
             </div>
 
-            <h1 className="mt-6 text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
-              Bangun Produk Nyata,
+            <h1 className="mt-6 text-[clamp(1.38rem,5.4vw,2.5rem)] leading-[1.12] font-bold tracking-[-0.03em] text-white lg:text-[2.2rem] xl:text-[2.6rem]">
+              <span className="block whitespace-nowrap">
+                Bangun Pengalaman Nyata
+              </span>
               <span className="mt-1 block">
-                Mulai Karier{' '}
-                <span className="text-gradient-gb">Teknologimu.</span>
+                di <span className="text-gradient-gb">Growthernship.</span>
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300/90 sm:text-[1.0625rem]">
-              Program magang intensif{' '}
+            <p className="mt-5 max-w-xl text-justify text-base leading-relaxed text-slate-300/90 sm:text-[1.05rem]">
+              Program magang resmi berbasis proyek dari{' '}
               <span className="font-semibold text-white">
-                {PROGRAM_CONFIG.durationLabel}
+                {PROGRAM_CONFIG.brandName}
               </span>{' '}
-              ({PROGRAM_CONFIG.workModelLabel}) untuk mahasiswa &amp; fresh
-              graduate. Bimbingan mentor 1-on-1, uang saku kompetitif, dan
-              rilis fitur langsung ke produksi.
+              —{' '}
+              <span className="italic text-slate-300">
+                &ldquo;{PROGRAM_CONFIG.tagline}&rdquo;
+              </span>
+              . Dijalankan{' '}
+              <span className="font-semibold text-white">
+                {PROGRAM_CONFIG.workModelLabel}
+              </span>{' '}
+              untuk pelajar, gap year, mahasiswa, hingga fresh graduate
+              se-Indonesia.
             </p>
 
             {/* High-Contrast Tactile CTAs */}
@@ -143,7 +146,7 @@ export function HeroSection({
                 href="#daftar"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3.5 text-sm font-bold text-[#04080F] shadow-[0_0_30px_-5px_rgba(52,211,153,0.55)] transition-all hover:bg-emerald-300 active:scale-[0.98]"
               >
-                Daftar Sekarang
+                Daftar Growthernship
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
@@ -151,17 +154,14 @@ export function HeroSection({
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all hover:border-blue-400/50 hover:bg-blue-500/10"
               >
                 <Compass className="h-4 w-4 text-blue-400" />
-                Lihat {INTERNSHIP_POSITIONS.length} Posisi Dibuka
+                Lihat 4 Departemen
               </a>
             </div>
 
-            {/* Sleek Architectural Metrics Strip (Zero Clunky Boxes) */}
+            {/* Compact Architectural Metrics Strip */}
             <dl className="mt-10 grid grid-cols-2 gap-y-5 border-t border-white/10 pt-7 sm:grid-cols-4 sm:divide-x sm:divide-white/10">
-              {COMPACT_METRICS.map((metric, idx) => (
-                <div
-                  key={metric.label}
-                  className={idx > 0 ? 'sm:pl-5' : ''}
-                >
+              {HERO_METRICS.map((metric, idx) => (
+                <div key={metric.label} className={idx > 0 ? 'sm:pl-5' : ''}>
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                     {metric.label}
                   </dt>
@@ -179,45 +179,42 @@ export function HeroSection({
 
           {/* Right Column: Layered Bento Interactive Showcase */}
           <div className="relative lg:col-span-6">
-            {/* Ambient Glow Frame behind Bento */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-2 rounded-3xl bg-gradient-to-br from-emerald-500/20 via-transparent to-blue-600/25 blur-xl"
             />
 
             <div className="relative space-y-3.5">
-              {/* Top Row: 2-Card Asymmetric Bento (Cohort Status + Alumni Proof) */}
+              {/* Top Row: Program Mode + Alumni Network */}
               <div className="grid gap-3.5 sm:grid-cols-12">
-                {/* Onboarding & Format Card */}
                 <div className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0A0F18]/90 p-4 backdrop-blur-xl sm:col-span-7">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-300">
                       <Calendar className="h-3.5 w-3.5" />
-                      ONBOARDING
+                      SISTEM &amp; DURASI
                     </span>
                     <div className="flex items-center gap-2">
                       <img
                         src={ygMark}
-                        alt="YG"
+                        alt="YouthGrowth Ventures"
                         className="h-5 w-auto object-contain"
                       />
                       <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-blue-300">
-                        10 Kuota
+                        Se-Indonesia
                       </span>
                     </div>
                   </div>
                   <div className="mt-3">
-                    <p className="font-display text-xl font-bold text-white">
-                      {PROGRAM_CONFIG.onboardingDate}
+                    <p className="font-display text-lg font-bold text-white">
+                      {PROGRAM_CONFIG.durationLabel} &bull; 100% WFH
                     </p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
                       <MapPin className="h-3.5 w-3.5 text-blue-400" />
-                      {PROGRAM_CONFIG.officeLocation}
+                      Terbuka semua jurusan (Bahasa Indonesia)
                     </p>
                   </div>
                 </div>
 
-                {/* Alumni Avatar Stack Micro-Card */}
                 <a
                   href="#alumni"
                   className="group flex flex-col justify-between rounded-2xl border border-white/12 bg-gradient-to-br from-[#0D1522] to-[#081018] p-4 backdrop-blur-xl transition-colors hover:border-emerald-500/40 sm:col-span-5"
@@ -237,22 +234,22 @@ export function HeroSection({
                   </div>
                   <div className="mt-3">
                     <p className="font-display text-sm font-bold text-white">
-                      78% Alumni Hired
+                      Youth Network
                     </p>
                     <p className="text-[11px] text-slate-400">
-                      Lihat cerita &amp; proyek nyata
+                      Cerita &amp; proyek alumni magang
                     </p>
                   </div>
                 </a>
               </div>
 
-              {/* Middle Card: Interactive Track Explorer */}
+              {/* Middle Card: 4 Official Departments */}
               <div className="rounded-2xl border border-white/12 bg-[#0A0F18]/92 p-4 backdrop-blur-xl sm:p-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-emerald-400" />
                     <h2 className="font-display text-sm font-bold text-white">
-                      Divisi Terbuka &amp; Kuota
+                      4 Departemen Growthernship
                     </h2>
                   </div>
                   <a
@@ -264,17 +261,17 @@ export function HeroSection({
                   </a>
                 </div>
 
-                <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
-                  {TRACK_CARDS.map((card) => (
+                <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                  {DEPARTMENT_CARDS.map((card) => (
                     <a
                       key={card.track}
                       href="#posisi"
                       onClick={() => onSelectTrack(card.track)}
                       className="group rounded-xl border border-white/8 bg-[#05070B]/90 p-3 transition-all hover:border-blue-500/45 hover:bg-blue-500/5"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`font-mono text-[10px] font-semibold uppercase ${
+                          className={`font-mono text-[11px] font-semibold ${
                             card.accentType === 'emerald'
                               ? 'text-emerald-400'
                               : 'text-blue-400'
@@ -282,28 +279,16 @@ export function HeroSection({
                         >
                           {card.track}
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-white">
-                          {card.quota}
+                        <span className="font-mono text-[10px] text-slate-400">
+                          {card.roleCountLabel}
                         </span>
                       </div>
 
-                      <p className="mt-1.5 text-xs font-semibold text-slate-200 group-hover:text-white">
+                      <p className="mt-1 text-xs font-semibold text-slate-200 group-hover:text-white">
                         {card.shortLabel}
                       </p>
 
-                      {/* Mini Capacity Bar */}
-                      <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/8">
-                        <div
-                          className={`h-full rounded-full ${
-                            card.accentType === 'emerald'
-                              ? 'bg-emerald-400'
-                              : 'bg-blue-500'
-                          }`}
-                          style={{ width: card.fillPercent }}
-                        />
-                      </div>
-
-                      <div className="mt-2.5 flex flex-wrap gap-1">
+                      <div className="mt-2 flex flex-wrap gap-1">
                         {card.tags.map((tag) => (
                           <span
                             key={tag}
@@ -318,34 +303,36 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* Bottom Card: Live Interactive Role Spotlight */}
+              {/* Bottom Card: Live Role Spotlight */}
               <div className="rounded-2xl border border-white/12 bg-gradient-to-br from-[#0A101B] via-[#090E17] to-[#06090F] p-4 backdrop-blur-xl sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    Pratinjau Cepat Posisi:
+                    Pratinjau Posisi:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
-                    {INTERNSHIP_POSITIONS.map((pos) => {
+                    {INTERNSHIP_POSITIONS.slice(0, 5).map((pos) => {
                       const isActive = pos.id === spotlightPosition.id;
                       return (
                         <button
                           key={pos.id}
                           type="button"
                           onClick={() => setSpotlightId(pos.id)}
-                          className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-all ${
+                          className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-all ${
                             isActive
                               ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
                               : 'border border-white/8 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200'
                           }`}
                         >
-                          {pos.title.replace(' Intern', '')}
+                          {pos.track === 'Operations & Finance'
+                            ? 'Ops & Finance'
+                            : pos.title.replace(' Intern', '').split(' & ')[0]}
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border border-white/8 bg-[#05070B]/80 p-3.5 sm:flex-row sm:items-center">
+                <div className="mt-3.5 flex flex-col justify-between gap-4 rounded-xl border border-white/8 bg-[#05070B]/80 p-3.5 sm:flex-row sm:items-center">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-sm font-bold text-white">
@@ -361,9 +348,8 @@ export function HeroSection({
                         <Laptop className="h-3.5 w-3.5 text-blue-400" />
                         {spotlightPosition.workMode}
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Users className="h-3.5 w-3.5 text-emerald-400" />
-                        {spotlightPosition.quota} Kuota
+                      <span className="truncate font-mono text-[11px] text-slate-300">
+                        {spotlightPosition.rolesIncluded}
                       </span>
                     </div>
                   </div>

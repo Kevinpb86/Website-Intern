@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
+  AtSign,
   CheckCircle2,
   FileCheck2,
   Loader2,
   Mail,
   MapPin,
-  Phone,
   RotateCcw,
   Send,
 } from 'lucide-react';
@@ -23,7 +23,9 @@ interface FormValues {
   institution: string;
   semesterOrStatus: string;
   positionId: string;
-  workPreference: 'Hybrid Jakarta' | 'Full Remote';
+  workPreference:
+    | 'WFH Fleksibel (Sambil Sekolah/Kuliah)'
+    | 'WFH Penuh (Gap Year / Fresh Grad)';
   cvUrl: string;
   portfolioUrl: string;
   motivation: string;
@@ -72,9 +74,9 @@ export function RegistrationSection({
     email: '',
     whatsapp: '',
     institution: '',
-    semesterOrStatus: 'Mahasiswa Semester 5–6',
+    semesterOrStatus: 'Mahasiswa (D1–D4 / S1 / S2)',
     positionId: selectedPositionId || INTERNSHIP_POSITIONS[0].id,
-    workPreference: 'Hybrid Jakarta',
+    workPreference: 'WFH Fleksibel (Sambil Sekolah/Kuliah)',
     cvUrl: '',
     portfolioUrl: '',
     motivation: '',
@@ -194,7 +196,7 @@ export function RegistrationSection({
           {/* Left CTA Pitch & Checklist */}
           <div className="lg:col-span-5">
             <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-              Pendaftaran {PROGRAM_CONFIG.batchLabel}
+              Pendaftaran {PROGRAM_CONFIG.programName}
             </span>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Siap bergabung dengan{' '}
@@ -202,13 +204,14 @@ export function RegistrationSection({
                 {PROGRAM_CONFIG.brandName}?
               </span>
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              Isi formulir pendaftaran dalam waktu kurang dari 3 menit.
-              Pendaftaran ditutup pada{' '}
+            <p className="mt-4 text-justify text-sm leading-relaxed text-slate-300 sm:text-base">
+              Daftarkan dirimu untuk program magang{' '}
               <strong className="font-semibold text-white">
-                {PROGRAM_CONFIG.registrationWindow}
+                {PROGRAM_CONFIG.programName} ({PROGRAM_CONFIG.durationLabel},
+                100% WFH)
               </strong>
-              .
+              . Terbuka untuk seluruh pelajar, gap year, mahasiswa, hingga fresh
+              graduate di Indonesia.
             </p>
 
             {/* Quick Checklist */}
@@ -238,8 +241,8 @@ export function RegistrationSection({
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>
-                    Pastikan email dan nomor WhatsApp aktif untuk undangan Mini
-                    Challenge.
+                    Pastikan email dan nomor WhatsApp aktif untuk undangan Study
+                    Case &amp; Interview HR.
                   </span>
                 </li>
               </ul>
@@ -252,8 +255,11 @@ export function RegistrationSection({
                 <span>{PROGRAM_CONFIG.contactEmail}</span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-emerald-400" />
-                <span>{PROGRAM_CONFIG.contactWhatsapp} (WhatsApp Recruitment)</span>
+                <AtSign className="h-4 w-4 text-emerald-400" />
+                <span>
+                  Instagram {PROGRAM_CONFIG.instagramHandle} &bull; LinkedIn{' '}
+                  {PROGRAM_CONFIG.linkedinName}
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="h-4 w-4 text-blue-400" />
@@ -489,45 +495,47 @@ export function RegistrationSection({
                           }
                           className={INPUT_CLASS}
                         >
-                          <option value="Mahasiswa Semester 5–6">
-                            Mahasiswa Semester 5–6
+                          <option value="Pelajar SMA / SMK / MA">
+                            Pelajar SMA / SMK / MA
                           </option>
-                          <option value="Mahasiswa Semester 7+ / Tugas Akhir">
-                            Mahasiswa Semester 7+ / Tugas Akhir
+                          <option value="Gap Year">Gap Year</option>
+                          <option value="Mahasiswa (D1–D4 / S1 / S2)">
+                            Mahasiswa (D1–D4 / S1 / S2)
                           </option>
-                          <option value="Fresh Graduate (< 1 Tahun)">
-                            Fresh Graduate (&lt; 1 Tahun)
-                          </option>
+                          <option value="Fresh Graduate">Fresh Graduate</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <span className="block text-xs font-semibold text-slate-200">
-                        Preferensi Sistem Kerja *
+                        Kesiapan Waktu Magang (100% WFH) *
                       </span>
-                      <div className="mt-2 grid grid-cols-2 gap-3">
-                        {(['Hybrid Jakarta', 'Full Remote'] as const).map(
-                          (mode) => {
-                            const active = form.workPreference === mode;
-                            return (
-                              <button
-                                key={mode}
-                                type="button"
-                                onClick={() =>
-                                  setForm({ ...form, workPreference: mode })
-                                }
-                                className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
-                                  active
-                                    ? 'border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 to-blue-600/20 text-white shadow-inner'
-                                    : 'border-white/12 bg-[#05070B] text-slate-400 hover:border-white/25 hover:text-slate-200'
-                                }`}
-                              >
-                                {mode}
-                              </button>
-                            );
-                          }
-                        )}
+                      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {(
+                          [
+                            'WFH Fleksibel (Sambil Sekolah/Kuliah)',
+                            'WFH Penuh (Gap Year / Fresh Grad)',
+                          ] as const
+                        ).map((mode) => {
+                          const active = form.workPreference === mode;
+                          return (
+                            <button
+                              key={mode}
+                              type="button"
+                              onClick={() =>
+                                setForm({ ...form, workPreference: mode })
+                              }
+                              className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
+                                active
+                                  ? 'border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 to-blue-600/20 text-white shadow-inner'
+                                  : 'border-white/12 bg-[#05070B] text-slate-400 hover:border-white/25 hover:text-slate-200'
+                              }`}
+                            >
+                              {mode}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 

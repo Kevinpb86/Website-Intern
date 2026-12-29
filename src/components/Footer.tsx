@@ -14,7 +14,7 @@ export function Footer({ onSelectPosition }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <div className="flex flex-col items-start gap-2.5">
               <img
                 src={youthgrowthLogo}
@@ -22,16 +22,15 @@ export function Footer({ onSelectPosition }: FooterProps) {
                 className="h-10 w-auto object-contain sm:h-11"
               />
               <span className="rounded-full border border-blue-500/25 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-300">
-                Internship Program &bull; {PROGRAM_CONFIG.batchLabel}
+                {PROGRAM_CONFIG.programName} &bull; 100% WFH
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Program magang intensif untuk menyiapkan talenta muda Indonesia
-              memasuki industri teknologi melalui proyek nyata dan bimbingan
-              praktisi berpengalaman.
+              {PROGRAM_CONFIG.aboutShort}
             </p>
             <p className="mt-4 font-mono text-xs text-slate-500">
-              {PROGRAM_CONFIG.contactEmail} &bull; {PROGRAM_CONFIG.officeLocation}
+              {PROGRAM_CONFIG.contactEmail} &bull;{' '}
+              {PROGRAM_CONFIG.instagramHandle}
             </p>
           </div>
 
@@ -42,27 +41,42 @@ export function Footer({ onSelectPosition }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#tentang" className="transition-colors hover:text-emerald-400">
+                <a
+                  href="#tentang"
+                  className="transition-colors hover:text-emerald-400"
+                >
                   Tentang &amp; Benefit
                 </a>
               </li>
               <li>
-                <a href="#posisi" className="transition-colors hover:text-emerald-400">
-                  Posisi Tersedia
+                <a
+                  href="#posisi"
+                  className="transition-colors hover:text-emerald-400"
+                >
+                  Departemen &amp; Posisi
                 </a>
               </li>
               <li>
-                <a href="#alur" className="transition-colors hover:text-emerald-400">
+                <a
+                  href="#alur"
+                  className="transition-colors hover:text-emerald-400"
+                >
                   Alur Seleksi
                 </a>
               </li>
               <li>
-                <a href="#alumni" className="transition-colors hover:text-emerald-400">
+                <a
+                  href="#alumni"
+                  className="transition-colors hover:text-emerald-400"
+                >
                   Cerita Alumni &amp; Proyek
                 </a>
               </li>
               <li>
-                <a href="#faq" className="transition-colors hover:text-emerald-400">
+                <a
+                  href="#faq"
+                  className="transition-colors hover:text-emerald-400"
+                >
                   FAQ
                 </a>
               </li>
@@ -70,11 +84,11 @@ export function Footer({ onSelectPosition }: FooterProps) {
           </div>
 
           {/* Open Positions */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-5">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-              Divisi Terbuka ({PROGRAM_CONFIG.batchLabel})
+              Posisi {PROGRAM_CONFIG.programName}
             </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-2 text-sm">
+            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
               {INTERNSHIP_POSITIONS.map((pos) => (
                 <li key={pos.id}>
                   <a
@@ -92,7 +106,8 @@ export function Footer({ onSelectPosition }: FooterProps) {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/8 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; 2027 {PROGRAM_CONFIG.brandName}. Seluruh hak cipta dilindungi.
+            &copy; 2027 {PROGRAM_CONFIG.brandName} &mdash;{' '}
+            {PROGRAM_CONFIG.programName}.
           </p>
           <a
             href="#hero"

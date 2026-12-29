@@ -71,7 +71,7 @@ export function Navbar() {
               className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-9"
             />
             <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300 lg:inline-block">
-              Intern &apos;27
+              Growthernship
             </span>
           </a>
 

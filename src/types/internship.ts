@@ -1,16 +1,17 @@
 export type TrackCategory =
   | 'Semua'
-  | 'Engineering'
-  | 'Design & Product'
-  | 'Data & Growth';
+  | 'IT'
+  | 'Marketing'
+  | 'HR'
+  | 'Operations & Finance';
 
 export interface InternshipPosition {
   id: string;
   title: string;
   track: Exclude<TrackCategory, 'Semua'>;
-  workMode: 'Hybrid / Remote' | 'Hybrid Jakarta' | 'Full Remote';
+  workMode: '100% WFH (Remote)';
   duration: string;
-  quota: number;
+  rolesIncluded: string;
   allowance: string;
   summary: string;
   skills: string[];
@@ -24,6 +25,8 @@ export interface ProgramBenefit {
   title: string;
   description: string;
   highlight: string;
+  statValue?: string;
+  statUnit?: string;
   iconName: 'Users' | 'Rocket' | 'Wallet' | 'Laptop' | 'Award' | 'TrendingUp';
 }
 
