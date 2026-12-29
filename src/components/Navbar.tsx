@@ -42,11 +42,11 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40">
-      {/* Live Green-to-Blue Scroll Progress Bar */}
-      <div className="h-0.5 w-full bg-slate-900/80">
+    <header className="fixed inset-x-0 top-0 z-40">
+      {/* Live YouthGrowth Brand Scroll Progress Bar */}
+      <div className="h-0.5 w-full bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-500 transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-[#88CF71] via-[#2DC3E4] to-[#145BAB] transition-[width] duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -56,21 +56,21 @@ export function Navbar() {
           className={`flex items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 sm:px-5 ${
             isScrolled
               ? 'border-white/12 bg-[#070B12]/88 shadow-2xl shadow-black/60 backdrop-blur-xl'
-              : 'border-white/8 bg-[#070B12]/65 backdrop-blur-md'
+              : 'border-white/10 bg-[#070B12]/50 backdrop-blur-md'
           }`}
         >
           {/* Brand */}
           <a
             href="#hero"
             aria-label={`${PROGRAM_CONFIG.brandName} — Kembali ke atas`}
-            className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DC3E4]"
           >
             <img
               src={youthgrowthLogo}
               alt={PROGRAM_CONFIG.brandName}
               className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] sm:h-9"
             />
-            <span className="hidden rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300 lg:inline-block">
+            <span className="hidden rounded-full border border-[#80CA69]/35 bg-[#042F1E]/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#88CF71] lg:inline-block">
               Growthernship
             </span>
           </a>
@@ -99,7 +99,7 @@ export function Navbar() {
           <div className="flex items-center gap-2.5">
             <a
               href="#daftar"
-              className="hidden items-center gap-1.5 rounded-xl bg-emerald-400 px-4 py-2 text-xs font-bold text-[#04080F] shadow-[0_0_20px_-4px_rgba(52,211,153,0.45)] transition-all hover:bg-emerald-300 active:scale-[0.98] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-xl bg-[#80CA69] px-4 py-2 text-xs font-bold text-[#030A06] shadow-[0_0_20px_-4px_rgba(128,202,105,0.45)] transition-all hover:bg-[#88CF71] active:scale-[0.98] sm:inline-flex"
             >
               Daftar Sekarang
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -136,7 +136,7 @@ export function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-blue-600/20 text-blue-300'
+                        ? 'bg-[#145BAB]/25 text-[#2DC3E4]'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
                     }`}
                   >
@@ -147,7 +147,7 @@ export function Navbar() {
               <a
                 href="#daftar"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-bold text-[#04080F]"
+                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#80CA69] px-4 py-2.5 text-sm font-bold text-[#030A06]"
               >
                 Daftar Sekarang
                 <ArrowUpRight className="h-4 w-4" />

@@ -1,23 +1,34 @@
 export type TrackCategory =
   | 'Semua'
-  | 'IT'
   | 'Marketing'
   | 'HR'
-  | 'Operations & Finance';
+  | 'Operations'
+  | 'Finance'
+  | 'IT';
+
+export type DepartmentTrack = Exclude<TrackCategory, 'Semua'>;
+
+export interface DepartmentOverview {
+  track: DepartmentTrack;
+  label: string;
+  description: string;
+  roleCount: number;
+  highlightTags: string[];
+  accentType: 'green' | 'blue';
+}
 
 export interface InternshipPosition {
   id: string;
   title: string;
-  track: Exclude<TrackCategory, 'Semua'>;
+  track: DepartmentTrack;
   workMode: '100% WFH (Remote)';
   duration: string;
-  rolesIncluded: string;
   allowance: string;
   summary: string;
-  skills: string[];
+  youWillLearn: string[];
   responsibilities: string[];
   requirements: string[];
-  tools: string[];
+  featured?: boolean;
 }
 
 export interface ProgramBenefit {
@@ -27,7 +38,14 @@ export interface ProgramBenefit {
   highlight: string;
   statValue?: string;
   statUnit?: string;
-  iconName: 'Users' | 'Rocket' | 'Wallet' | 'Laptop' | 'Award' | 'TrendingUp';
+  iconName:
+    | 'Users'
+    | 'Rocket'
+    | 'Wallet'
+    | 'Laptop'
+    | 'Award'
+    | 'TrendingUp'
+    | 'GraduationCap';
 }
 
 export interface SelectionStage {
@@ -60,8 +78,17 @@ export interface InternProject {
   stack: string[];
 }
 
+export type FaqIconName =
+  | 'Sparkles'
+  | 'Users'
+  | 'Laptop'
+  | 'Award'
+  | 'GraduationCap'
+  | 'Layers';
+
 export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  iconName: FaqIconName;
 }

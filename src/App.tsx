@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { PositionsSection } from './components/PositionsSection';
 import { RegistrationSection } from './components/RegistrationSection';
+import { SectionHorizonDivider } from './components/SectionHorizonDivider';
 import { TimelineSection } from './components/TimelineSection';
 import { INTERNSHIP_POSITIONS } from './data/internshipData';
 import type { TrackCategory } from './types/internship';
@@ -18,28 +19,70 @@ export function App() {
   const [activeTrack, setActiveTrack] = useState<TrackCategory>('Semua');
 
   return (
-    <div className="min-h-screen bg-[#05070B] text-slate-100">
+    <div className="min-h-screen bg-[#04060A] text-slate-100">
       <Navbar />
       <main>
         <HeroSection
           onSelectPosition={setSelectedPositionId}
           onSelectTrack={setActiveTrack}
         />
+
+        <SectionHorizonDivider
+          fromBg="#04060A"
+          toBg="#04060A"
+          variant="green-to-blue"
+        />
         <BenefitsSection />
+
+        <SectionHorizonDivider
+          fromBg="#04060A"
+          toBg="#070B12"
+          variant="blue-to-green"
+        />
         <PositionsSection
           activeTrack={activeTrack}
           onChangeTrack={setActiveTrack}
           onSelectPosition={setSelectedPositionId}
         />
+
+        <SectionHorizonDivider
+          fromBg="#070B12"
+          toBg="#04060A"
+          variant="green-to-blue"
+        />
         <TimelineSection />
+
+        <SectionHorizonDivider
+          fromBg="#04060A"
+          toBg="#070B12"
+          variant="blue-to-green"
+        />
         <AlumniProjectsSection />
+
+        <SectionHorizonDivider
+          fromBg="#070B12"
+          toBg="#04060A"
+          variant="green-to-blue"
+        />
         <FaqSection />
+
+        <SectionHorizonDivider
+          fromBg="#04060A"
+          toBg="#070B12"
+          variant="blue-to-green"
+        />
         <RegistrationSection
           selectedPositionId={selectedPositionId}
           onChangePosition={setSelectedPositionId}
         />
       </main>
-      <Footer onSelectPosition={setSelectedPositionId} />
+
+      <SectionHorizonDivider
+        fromBg="#070B12"
+        toBg="#010101"
+        variant="green-to-blue"
+      />
+      <Footer onSelectTrack={setActiveTrack} />
     </div>
   );
 }

@@ -1,31 +1,30 @@
 import { ArrowUp } from 'lucide-react';
 import youthgrowthLogo from '../assets/youthgrowth-logo.png';
-import { INTERNSHIP_POSITIONS, PROGRAM_CONFIG } from '../data/internshipData';
+import { DEPARTMENT_OVERVIEWS, PROGRAM_CONFIG } from '../data/internshipData';
+import type { TrackCategory } from '../types/internship';
 
 interface FooterProps {
-  onSelectPosition: (positionId: string) => void;
+  onSelectTrack: (track: TrackCategory) => void;
 }
 
-export function Footer({ onSelectPosition }: FooterProps) {
+export function Footer({ onSelectTrack }: FooterProps) {
   return (
-    <footer className="relative bg-[#030407] text-slate-400">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/40 to-blue-500/40" />
-
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <footer className="relative bg-[#010101] text-slate-400">
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 lg:px-8 lg:pt-12 lg:pb-16">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-5">
             <div className="flex flex-col items-start gap-2.5">
               <img
                 src={youthgrowthLogo}
                 alt={PROGRAM_CONFIG.brandName}
                 className="h-10 w-auto object-contain sm:h-11"
               />
-              <span className="rounded-full border border-blue-500/25 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-blue-300">
+              <span className="rounded-full border border-[#145BAB]/40 bg-[#073C8A]/35 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#2DC3E4]">
                 {PROGRAM_CONFIG.programName} &bull; 100% WFH
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-justify text-sm leading-relaxed text-slate-400">
               {PROGRAM_CONFIG.aboutShort}
             </p>
             <p className="mt-4 font-mono text-xs text-slate-500">
@@ -43,15 +42,15 @@ export function Footer({ onSelectPosition }: FooterProps) {
               <li>
                 <a
                   href="#tentang"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-[#88CF71]"
                 >
-                  Tentang &amp; Benefit
+                  Tentang &amp; Special Benefits
                 </a>
               </li>
               <li>
                 <a
                   href="#posisi"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-[#88CF71]"
                 >
                   Departemen &amp; Posisi
                 </a>
@@ -59,7 +58,7 @@ export function Footer({ onSelectPosition }: FooterProps) {
               <li>
                 <a
                   href="#alur"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-[#88CF71]"
                 >
                   Alur Seleksi
                 </a>
@@ -67,7 +66,7 @@ export function Footer({ onSelectPosition }: FooterProps) {
               <li>
                 <a
                   href="#alumni"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-[#88CF71]"
                 >
                   Cerita Alumni &amp; Proyek
                 </a>
@@ -75,7 +74,7 @@ export function Footer({ onSelectPosition }: FooterProps) {
               <li>
                 <a
                   href="#faq"
-                  className="transition-colors hover:text-emerald-400"
+                  className="transition-colors hover:text-[#88CF71]"
                 >
                   FAQ
                 </a>
@@ -83,20 +82,23 @@ export function Footer({ onSelectPosition }: FooterProps) {
             </ul>
           </div>
 
-          {/* Open Positions */}
-          <div className="md:col-span-5">
+          {/* 5 Departments */}
+          <div className="md:col-span-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-              Posisi {PROGRAM_CONFIG.programName}
+              5 Departemen {PROGRAM_CONFIG.programName}
             </h3>
-            <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
-              {INTERNSHIP_POSITIONS.map((pos) => (
-                <li key={pos.id}>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {Object.values(DEPARTMENT_OVERVIEWS).map((dept) => (
+                <li key={dept.track}>
                   <a
-                    href="#daftar"
-                    onClick={() => onSelectPosition(pos.id)}
-                    className="transition-colors hover:text-blue-400"
+                    href="#posisi"
+                    onClick={() => onSelectTrack(dept.track)}
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[#00DFFF]"
                   >
-                    {pos.title}
+                    <span>{dept.label}</span>
+                    <span className="font-mono text-[11px] text-slate-500">
+                      ({dept.roleCount} Role)
+                    </span>
                   </a>
                 </li>
               ))}
@@ -111,7 +113,7 @@ export function Footer({ onSelectPosition }: FooterProps) {
           </p>
           <a
             href="#hero"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-400 transition-colors hover:text-emerald-400"
+            className="inline-flex items-center gap-1.5 font-medium text-slate-400 transition-colors hover:text-[#88CF71]"
           >
             Kembali ke atas
             <ArrowUp className="h-3.5 w-3.5" />

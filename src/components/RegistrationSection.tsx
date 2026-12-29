@@ -9,7 +9,11 @@ import {
   RotateCcw,
   Send,
 } from 'lucide-react';
-import { INTERNSHIP_POSITIONS, PROGRAM_CONFIG } from '../data/internshipData';
+import {
+  DEPARTMENT_OVERVIEWS,
+  INTERNSHIP_POSITIONS,
+  PROGRAM_CONFIG,
+} from '../data/internshipData';
 
 interface RegistrationSectionProps {
   selectedPositionId: string;
@@ -63,7 +67,7 @@ function isValidHttpUrl(value: string): boolean {
 }
 
 const INPUT_CLASS =
-  'mt-1.5 w-full rounded-xl border border-white/12 bg-[#05070B] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none';
+  'mt-1.5 w-full rounded-xl border border-white/12 bg-[#05070B] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-[#2DC3E4] focus:ring-2 focus:ring-[#2DC3E4]/20 focus:outline-none';
 
 export function RegistrationSection({
   selectedPositionId,
@@ -179,23 +183,23 @@ export function RegistrationSection({
   return (
     <section
       id="daftar"
-      className="relative overflow-hidden border-t border-white/8 bg-[#070B12] py-20 sm:py-28"
+      className="relative overflow-hidden bg-[#070B12] pt-10 pb-16 sm:pt-12 sm:pb-22"
     >
-      {/* Subtle Ambient Glow */}
+      {/* Subtle YouthGrowth Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[420px] w-[420px] rounded-full bg-blue-600/12 blur-[140px]"
+        className="pointer-events-none absolute right-0 bottom-0 h-[420px] w-[420px] rounded-full bg-[#145BAB]/16 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-0 h-[320px] w-[320px] rounded-full bg-emerald-500/10 blur-[120px]"
+        className="pointer-events-none absolute bottom-10 left-0 h-[320px] w-[320px] rounded-full bg-[#418D4D]/14 blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Left CTA Pitch & Checklist */}
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span className="inline-flex items-center rounded-full border border-[#80CA69]/35 bg-[#042F1E]/60 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#88CF71]">
               Pendaftaran {PROGRAM_CONFIG.programName}
             </span>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -217,12 +221,12 @@ export function RegistrationSection({
             {/* Quick Checklist */}
             <div className="mt-8 rounded-2xl border border-white/10 bg-[#0B1019] p-6">
               <h3 className="flex items-center gap-2 text-sm font-bold text-white">
-                <FileCheck2 className="h-4 w-4 text-blue-400" />
+                <FileCheck2 className="h-4 w-4 text-[#2DC3E4]" />
                 Checklist Sebelum Mengirim:
               </h3>
-              <ul className="mt-4 space-y-3 text-sm text-slate-300">
+              <ul className="mt-4 space-y-3 text-justify text-sm text-slate-300">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#88CF71]" />
                   <span>
                     Link CV PDF sudah diatur aksesnya menjadi{' '}
                     <strong className="font-semibold text-white">
@@ -232,14 +236,14 @@ export function RegistrationSection({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#88CF71]" />
                   <span>
                     Sertakan link GitHub, Figma, Behance, atau portofolio karya
                     jika melamar peran teknis/desain.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#88CF71]" />
                   <span>
                     Pastikan email dan nomor WhatsApp aktif untuk undangan Study
                     Case &amp; Interview HR.
@@ -251,18 +255,18 @@ export function RegistrationSection({
             {/* Direct Contact */}
             <div className="mt-6 space-y-3 text-sm text-slate-300">
               <div className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-blue-400" />
+                <Mail className="h-4 w-4 text-[#2DC3E4]" />
                 <span>{PROGRAM_CONFIG.contactEmail}</span>
               </div>
               <div className="flex items-center gap-3">
-                <AtSign className="h-4 w-4 text-emerald-400" />
+                <AtSign className="h-4 w-4 text-[#88CF71]" />
                 <span>
                   Instagram {PROGRAM_CONFIG.instagramHandle} &bull; LinkedIn{' '}
                   {PROGRAM_CONFIG.linkedinName}
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-blue-400" />
+                <MapPin className="h-4 w-4 text-[#2DC3E4]" />
                 <span>{PROGRAM_CONFIG.officeLocation}</span>
               </div>
             </div>
@@ -271,23 +275,23 @@ export function RegistrationSection({
           {/* Right Form or Confirmation Receipt */}
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0B1019] shadow-2xl shadow-black/50">
-              {/* Top Green-Blue Accent Line */}
-              <div className="h-1 w-full bg-gradient-to-r from-emerald-400 via-teal-400 to-blue-500" />
+              {/* Top YouthGrowth Brand Gradient Line */}
+              <div className="h-1 w-full bg-gradient-to-r from-[#88CF71] via-[#00DFFF] to-[#145BAB]" />
 
               <div className="p-6 sm:p-8">
                 {receipt ? (
                   <div className="space-y-6 py-4">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#80CA69]/35 bg-[#042F1E]/75 text-[#88CF71]">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
                     <div>
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#88CF71]">
                         Lamaran Terkirim
                       </span>
                       <h3 className="mt-1 text-2xl font-bold text-white">
                         Terima kasih, {receipt.fullName}!
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                      <p className="mt-2 text-justify text-sm leading-relaxed text-slate-300">
                         Data lamaranmu telah tercatat di sistem demo formulir.
                         Pada implementasi produksi, detail ini langsung dikirim
                         ke tim rekrutmen dan salinannya masuk ke{' '}
@@ -301,7 +305,7 @@ export function RegistrationSection({
                     <dl className="grid gap-4 rounded-2xl border border-white/10 bg-[#05070B] p-5 text-sm sm:grid-cols-2">
                       <div>
                         <dt className="text-xs text-slate-400">Kode Registrasi</dt>
-                        <dd className="mt-0.5 font-mono font-bold text-emerald-400">
+                        <dd className="mt-0.5 font-mono font-bold text-[#88CF71]">
                           {receipt.registrationCode}
                         </dd>
                       </div>
@@ -315,7 +319,7 @@ export function RegistrationSection({
                         <dt className="text-xs text-slate-400">
                           Preferensi Kerja
                         </dt>
-                        <dd className="mt-0.5 font-semibold text-blue-300">
+                        <dd className="mt-0.5 font-semibold text-[#2DC3E4]">
                           {receipt.workPreference}
                         </dd>
                       </div>
@@ -332,7 +336,7 @@ export function RegistrationSection({
                       onClick={handleReset}
                       className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                     >
-                      <RotateCcw className="h-4 w-4 text-blue-400" />
+                      <RotateCcw className="h-4 w-4 text-[#2DC3E4]" />
                       Kirim Pendaftaran Lain
                     </button>
                   </div>
@@ -464,10 +468,16 @@ export function RegistrationSection({
                           }}
                           className={INPUT_CLASS}
                         >
-                          {INTERNSHIP_POSITIONS.map((pos) => (
-                            <option key={pos.id} value={pos.id}>
-                              {pos.title}
-                            </option>
+                          {Object.values(DEPARTMENT_OVERVIEWS).map((dept) => (
+                            <optgroup key={dept.track} label={dept.label}>
+                              {INTERNSHIP_POSITIONS.filter(
+                                (p) => p.track === dept.track
+                              ).map((pos) => (
+                                <option key={pos.id} value={pos.id}>
+                                  {pos.title}
+                                </option>
+                              ))}
+                            </optgroup>
                           ))}
                         </select>
                         {errors.positionId && (
@@ -528,7 +538,7 @@ export function RegistrationSection({
                               }
                               className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition-all ${
                                 active
-                                  ? 'border-emerald-500/60 bg-gradient-to-r from-emerald-500/15 to-blue-600/20 text-white shadow-inner'
+                                  ? 'border-[#80CA69]/60 bg-gradient-to-r from-[#042F1E]/75 to-[#073C8A]/65 text-white shadow-inner'
                                   : 'border-white/12 bg-[#05070B] text-slate-400 hover:border-white/25 hover:text-slate-200'
                               }`}
                             >
@@ -629,7 +639,7 @@ export function RegistrationSection({
                           onChange={(e) =>
                             setForm({ ...form, agreed: e.target.checked })
                           }
-                          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#05070B] text-emerald-500 focus:ring-blue-500"
+                          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#05070B] text-[#80CA69] focus:ring-[#2DC3E4]"
                         />
                         <span>
                           Saya menyatakan informasi di atas benar dan bersedia
@@ -647,7 +657,7 @@ export function RegistrationSection({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-6 py-3.5 text-sm font-bold text-[#04080F] shadow-[0_0_28px_-5px_rgba(52,211,153,0.45)] transition-all hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-70"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#80CA69] px-6 py-3.5 text-sm font-bold text-[#030A06] shadow-[0_0_28px_-5px_rgba(128,202,105,0.45)] transition-all hover:bg-[#88CF71] disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {isSubmitting ? (
                         <>
