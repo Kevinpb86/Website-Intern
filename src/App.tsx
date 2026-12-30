@@ -31,6 +31,7 @@ export function App() {
           fromBg="#04060A"
           toBg="#04060A"
           variant="green-to-blue"
+          shape="arch"
         />
         <BenefitsSection />
 
@@ -38,6 +39,7 @@ export function App() {
           fromBg="#04060A"
           toBg="#070B12"
           variant="blue-to-green"
+          shape="wave-descend"
         />
         <PositionsSection
           activeTrack={activeTrack}
@@ -49,6 +51,7 @@ export function App() {
           fromBg="#070B12"
           toBg="#04060A"
           variant="green-to-blue"
+          shape="valley"
         />
         <TimelineSection />
 
@@ -56,6 +59,7 @@ export function App() {
           fromBg="#04060A"
           toBg="#070B12"
           variant="blue-to-green"
+          shape="wave-ascend"
         />
         <AlumniProjectsSection />
 
@@ -63,6 +67,7 @@ export function App() {
           fromBg="#070B12"
           toBg="#04060A"
           variant="green-to-blue"
+          shape="prism-valley"
         />
         <FaqSection />
 
@@ -70,6 +75,7 @@ export function App() {
           fromBg="#04060A"
           toBg="#070B12"
           variant="blue-to-green"
+          shape="arch"
         />
         <RegistrationSection
           selectedPositionId={selectedPositionId}
@@ -81,6 +87,7 @@ export function App() {
         fromBg="#070B12"
         toBg="#010101"
         variant="green-to-blue"
+        shape="valley"
       />
       <Footer onSelectTrack={setActiveTrack} />
     </div>

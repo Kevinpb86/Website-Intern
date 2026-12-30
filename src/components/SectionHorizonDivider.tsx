@@ -1,15 +1,76 @@
 import { useId } from 'react';
 
+export type DividerShape =
+  | 'arch'
+  | 'valley'
+  | 'wave-descend'
+  | 'wave-ascend'
+  | 'prism-valley';
+
+interface DividerShapeSpec {
+  strokePath: string;
+  bevelPath: string;
+  areaPath: string;
+  haloPosClass: string;
+  glowCx: string;
+  glowCy: string;
+}
+
+const DIVIDER_SHAPES: Record<DividerShape, DividerShapeSpec> = {
+  arch: {
+    strokePath: 'M 0 90 Q 720 12 1440 90',
+    bevelPath: 'M 0 93 Q 720 18 1440 93',
+    areaPath: 'M 0 90 Q 720 12 1440 90 L 1440 96 L 0 96 Z',
+    haloPosClass: 'top-1 left-1/2 -translate-x-1/2',
+    glowCx: '50%',
+    glowCy: '18%',
+  },
+  valley: {
+    strokePath: 'M 0 12 Q 720 88 1440 12',
+    bevelPath: 'M 0 16 Q 720 92 1440 16',
+    areaPath: 'M 0 12 Q 720 88 1440 12 L 1440 96 L 0 96 Z',
+    haloPosClass: 'bottom-1 left-1/2 -translate-x-1/2',
+    glowCx: '50%',
+    glowCy: '64%',
+  },
+  'wave-descend': {
+    strokePath: 'M 0 20 C 460 4 980 92 1440 76',
+    bevelPath: 'M 0 24 C 460 8 980 96 1440 80',
+    areaPath: 'M 0 20 C 460 4 980 92 1440 76 L 1440 96 L 0 96 Z',
+    haloPosClass: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+    glowCx: '50%',
+    glowCy: '48%',
+  },
+  'wave-ascend': {
+    strokePath: 'M 0 76 C 460 92 980 4 1440 20',
+    bevelPath: 'M 0 80 C 460 96 980 8 1440 24',
+    areaPath: 'M 0 76 C 460 92 980 4 1440 20 L 1440 96 L 0 96 Z',
+    haloPosClass: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+    glowCx: '50%',
+    glowCy: '48%',
+  },
+  'prism-valley': {
+    strokePath: 'M 0 18 L 690 64 Q 720 67 750 64 L 1440 18',
+    bevelPath: 'M 0 22 L 690 68 Q 720 71 750 68 L 1440 22',
+    areaPath: 'M 0 18 L 690 64 Q 720 67 750 64 L 1440 18 L 1440 96 L 0 96 Z',
+    haloPosClass: 'bottom-1 left-1/2 -translate-x-1/2',
+    glowCx: '50%',
+    glowCy: '68%',
+  },
+};
+
 interface SectionHorizonDividerProps {
   fromBg: string;
   toBg: string;
   variant?: 'green-to-blue' | 'blue-to-green';
+  shape?: DividerShape;
 }
 
 export function SectionHorizonDivider({
   fromBg,
   toBg,
   variant = 'green-to-blue',
+  shape = 'arch',
 }: SectionHorizonDividerProps) {
   const uid = useId().replace(/:/g, '');
   const rimGradId = `yg-rim-${uid}`;
@@ -19,6 +80,7 @@ export function SectionHorizonDivider({
   const leftColor = variant === 'green-to-blue' ? '#80CA69' : '#2DC3E4';
   const midColor = variant === 'green-to-blue' ? '#00DFFF' : '#88CF71';
   const rightColor = variant === 'green-to-blue' ? '#145BAB' : '#418D4D';
+  const spec = DIVIDER_SHAPES[shape];
 
   return (
     <div
@@ -26,9 +88,9 @@ export function SectionHorizonDivider({
       className="relative h-16 w-full overflow-hidden select-none sm:h-24"
       style={{ backgroundColor: fromBg }}
     >
-      {/* 3D Atmospheric Horizon Halo radiating upward from the arc apex */}
+      {/* 3D Atmospheric Horizon Halo positioned along the curve */}
       <div
-        className="pointer-events-none absolute top-1 left-1/2 h-24 w-[76%] -translate-x-1/2 rounded-full blur-2xl sm:h-28"
+        className={`pointer-events-none absolute h-24 w-[76%] rounded-full blur-2xl sm:h-28 ${spec.haloPosClass}`}
         style={{
           background:
             variant === 'green-to-blue'
@@ -62,28 +124,22 @@ export function SectionHorizonDivider({
             <stop offset="100%" stopColor={rightColor} stopOpacity="0" />
           </linearGradient>
 
-          <radialGradient id={domeGlowId} cx="50%" cy="14%" r="46%">
+          <radialGradient id={domeGlowId} cx={spec.glowCx} cy={spec.glowCy} r="46%">
             <stop offset="0%" stopColor={midColor} stopOpacity="0.16" />
             <stop offset="55%" stopColor={rightColor} stopOpacity="0.06" />
             <stop offset="100%" stopColor={toBg} stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Foreground 3D Dome Surface fading seamlessly into next section */}
-        <path
-          d="M 0 92 Q 720 12 1440 92 L 1440 96 L 0 96 Z"
-          fill={toBg}
-        />
+        {/* Foreground 3D Surface fading seamlessly into next section */}
+        <path d={spec.areaPath} fill={toBg} />
 
-        {/* Soft Downward 3D Horizon Light Spill inside the Dome */}
-        <path
-          d="M 0 92 Q 720 12 1440 92 L 1440 96 L 0 96 Z"
-          fill={`url(#${domeGlowId})`}
-        />
+        {/* Soft Downward 3D Horizon Light Spill */}
+        <path d={spec.areaPath} fill={`url(#${domeGlowId})`} />
 
         {/* Secondary Lower Bevel Highlight for 3D Rim Thickness */}
         <path
-          d="M 0 95 Q 720 18 1440 95"
+          d={spec.bevelPath}
           fill="none"
           stroke={`url(#${bevelGradId})`}
           strokeWidth="1.25"
@@ -91,7 +147,7 @@ export function SectionHorizonDivider({
 
         {/* Primary Luminous 3D Horizon Rim */}
         <path
-          d="M 0 92 Q 720 12 1440 92"
+          d={spec.strokePath}
           fill="none"
           stroke={`url(#${rimGradId})`}
           strokeWidth="2.3"

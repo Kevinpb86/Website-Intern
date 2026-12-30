@@ -51,7 +51,7 @@ export function PositionDetailModal({
     >
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 cursor-pointer bg-black/80 backdrop-blur-md transition-opacity"
       />
 
       <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0A0F18] shadow-2xl shadow-[#073C8A]/40">

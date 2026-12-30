@@ -48,10 +48,20 @@ export interface ProgramBenefit {
     | 'GraduationCap';
 }
 
+export type TimelineIconName =
+  | 'RegistrationForm'
+  | 'CvScreening'
+  | 'AnnouncementStage1'
+  | 'InterviewProcess'
+  | 'FinalAnnouncement';
+
 export interface SelectionStage {
   step: string;
+  shortLabel: string;
   title: string;
-  period: string;
+  iconName: TimelineIconName;
+  focusTag: string;
+  tipLabel: string;
   description: string;
   note: string;
 }
@@ -61,17 +71,21 @@ export interface AlumniStory {
   name: string;
   initials: string;
   avatarBg: string;
+  avatarUrl?: string;
+  department: DepartmentTrack;
   university: string;
   roleThen: string;
   roleNow: string;
-  batch: string;
   quote: string;
 }
+
+export type ProjectIconName = 'Code2' | 'Clapperboard' | 'CalendarCheck2';
 
 export interface InternProject {
   id: string;
   title: string;
   category: string;
+  iconName: ProjectIconName;
   internRole: string;
   summary: string;
   impact: string;

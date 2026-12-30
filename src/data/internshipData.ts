@@ -1,3 +1,5 @@
+import nadiaAvatar from '../assets/nadia-avatar.png';
+import rafiAvatar from '../assets/rafi-avatar.png';
 import type {
   AlumniStory,
   DepartmentOverview,
@@ -711,35 +713,58 @@ export const INTERNSHIP_POSITIONS: InternshipPosition[] = [
 export const SELECTION_STAGES: SelectionStage[] = [
   {
     step: '01',
-    title: 'Pendaftaran Online',
-    period: 'Fase Registrasi',
+    shortLabel: 'Registration',
+    title: 'Registration Period',
+    iconName: 'RegistrationForm',
+    focusTag: 'Online Form',
+    tipLabel: 'Akses Publik',
     description:
-      'Isi formulir pendaftaran di bawah, pilih departemen serta role Growthernship yang kamu minati, lalu lampirkan tautan CV.',
-    note: 'Tips: Pastikan tautan CV serta portofolio sudah terbuka untuk publik.',
+      'Calon peserta mengisi formulir pendaftaran online, menentukan departemen dan role Growthernship pilihan, serta melampirkan tautan CV maupun portofolio terbaik.',
+    note: 'Pastikan tautan CV PDF atau portofolio sudah dibuka agar mudah diakses tim HR.',
   },
   {
     step: '02',
-    title: 'Berkas & Study Case',
-    period: 'Penilaian Awal',
+    shortLabel: 'CV Screening',
+    title: 'CV Screening',
+    iconName: 'CvScreening',
+    focusTag: 'Review Berkas',
+    tipLabel: 'CV & Portofolio',
     description:
-      'Tim HR meninjau profil kandidat dan mengirimkan studi kasus singkat sesuai bidang yang dipilih untuk menilai kemampuan.',
-    note: 'Seluruh rangkaian penilaian awal memakai Bahasa Indonesia secara penuh.',
+      'Tim HR meninjau seluruh berkas pendaftar yang masuk secara menyeluruh untuk menilai kesesuaian profil, pengalaman relevan, serta minat departemen pilihanmu.',
+    note: 'Cantumkan proyek, pengalaman organisasi, atau karya nyata yang relevan.',
   },
   {
     step: '03',
-    title: 'Interview HR & User',
-    period: 'Sesi Daring',
+    shortLabel: 'Stage 1 Info',
+    title: 'Announcement (Stage 1)',
+    iconName: 'AnnouncementStage1',
+    focusTag: 'Lolos Berkas',
+    tipLabel: 'Cek Email & WA',
     description:
-      'Sesi obrolan interaktif daring seputar motivasi, kesiapan kerja WFH, serta pembahasan hasil studi kasus bersama tim kami.',
-    note: 'Manfaatkan sesi ini untuk mengenal ritme kerja departemen pilihanmu.',
+      'Kandidat yang berhasil lolos tahap CV Screening akan menerima pengumuman resmi beserta instruksi tahap lanjutan melalui email dan kontak yang terdaftar.',
+    note: 'Periksa kotak masuk, folder spam, serta WhatsApp secara berkala.',
   },
   {
     step: '04',
-    title: 'Offering & Onboarding',
-    period: 'Mulai Magang',
+    shortLabel: 'Interview',
+    title: 'Interview Process',
+    iconName: 'InterviewProcess',
+    focusTag: 'Sesi Daring',
+    tipLabel: 'Bahasa Indonesia',
     description:
-      'Peserta terpilih menerima undangan resmi, pembagian mentor tiap departemen, dan langsung memulai program selama dua bulan.',
-    note: 'Mulai berjejaring dengan sesama intern se-Indonesia sejak hari pertama.',
+      'Sesi wawancara interaktif secara daring bersama tim rekrutmen dan user divisi untuk menggali motivasi, kesiapan WFH, serta pemahaman atas role pilihan.',
+    note: 'Gunakan sesi wawancara untuk mengenal ritme kerja dan ekspektasi proyek tim.',
+  },
+  {
+    step: '05',
+    shortLabel: 'Final Result',
+    title: 'Final Announcement',
+    iconName: 'FinalAnnouncement',
+    focusTag: 'Hasil Akhir',
+    tipLabel: 'Siap Onboarding',
+    description:
+      'Pengumuman hasil akhir seleksi peserta terpilih yang resmi bergabung ke program Growthernship selama dua bulan penuh sebelum memulai sesi onboarding nasional.',
+    note: 'Peserta terpilih akan diarahkan menuju pembagian mentor dan grup departemen.',
   },
 ];
 
@@ -749,10 +774,11 @@ export const ALUMNI_STORIES: AlumniStory[] = [
     name: 'Nadia Putri Pratama',
     initials: 'NP',
     avatarBg: 'bg-gradient-to-br from-[#073C8A] via-[#145BAB] to-[#00DFFF]',
-    university: 'Mahasiswa Informatika • Alumni IT',
+    avatarUrl: nadiaAvatar,
+    department: 'IT',
+    university: 'Mahasiswa Informatika',
     roleThen: 'Front End Engineer Intern',
-    roleNow: 'Growthernship Alumni',
-    batch: 'Batch Sebelumnya',
+    roleNow: 'Alumni IT',
     quote:
       'Walaupun sistemnya 100% WFH, ritme proyek di departemen IT terasa nyata banget. Saya belajar kolaborasi Git bersama tim desain dan dapat sesi review CV langsung dari HR.',
   },
@@ -761,10 +787,11 @@ export const ALUMNI_STORIES: AlumniStory[] = [
     name: 'Rafi Akbar Wijaya',
     initials: 'RA',
     avatarBg: 'bg-gradient-to-br from-[#042F1E] via-[#418D4D] to-[#88CF71]',
-    university: 'Mahasiswa Komunikasi • Alumni Marketing',
+    avatarUrl: rafiAvatar,
+    department: 'Marketing',
+    university: 'Mahasiswa Komunikasi',
     roleThen: 'Content Creator & Threads Intern',
-    roleNow: 'Growthernship Alumni',
-    batch: 'Batch Sebelumnya',
+    roleNow: 'Alumni Marketing',
     quote:
       'Di YouthGrowth Ventures ide konten anak muda benar-benar didengar. Dalam 2 bulan portofolio desain, video CapCut, dan micro-copywriting saya berkembang pesat.',
   },
@@ -773,10 +800,10 @@ export const ALUMNI_STORIES: AlumniStory[] = [
     name: 'Citra Maharani',
     initials: 'CM',
     avatarBg: 'bg-gradient-to-br from-[#80CA69] via-[#2DC3E4] to-[#145BAB]',
-    university: 'Fresh Graduate Psikologi • Alumni HR',
+    department: 'HR',
+    university: 'Fresh Graduate Psikologi',
     roleThen: 'Talent Acquisition Intern',
-    roleNow: 'Growthernship Alumni',
-    batch: 'Batch Sebelumnya',
+    roleNow: 'Alumni HR',
     quote:
       'Pengalaman screening kandidat, koordinasi jadwal interview, hingga ikut simulasi interview bersama mentor HR bikin saya jauh lebih percaya diri melamar kerja penuh waktu.',
   },
@@ -787,6 +814,7 @@ export const INTERN_PROJECTS: InternProject[] = [
     id: 'growthernship-portal',
     title: 'Pengembangan Portal Informasi & Pendaftaran Magang',
     category: 'IT Department',
+    iconName: 'Code2',
     internRole: 'Web Developer, Front End & Prompt Engineer',
     summary:
       'Membangun antarmuka website informasi program magang yang modern, responsif, dan didukung alur kerja AI yang efisien.',
@@ -796,7 +824,8 @@ export const INTERN_PROJECTS: InternProject[] = [
   {
     id: 'youth-campaign-reels',
     title: 'Kampanye Konten Digital & Kolaborasi Ekosistem',
-    category: 'Marketing Department',
+    category: 'Marketing Dept',
+    iconName: 'Clapperboard',
     internRole: 'Graphic Designer, CapCut, Threads & Partnership',
     summary:
       'Memproduksi seri konten visual, video pendek, dan utas Threads yang dipadukan dengan outreach mitra komunitas nasional.',
@@ -806,7 +835,8 @@ export const INTERN_PROJECTS: InternProject[] = [
   {
     id: 'career-readiness-cohort',
     title: 'Program Onboarding, CV Clinic & Community Experience',
-    category: 'HR, Operations & Finance',
+    category: 'HR, Ops & Finance',
+    iconName: 'CalendarCheck2',
     internRole: 'Talent Acquisition, L&D, Event & Finance Officer',
     summary:
       'Merancang alur seleksi kandidat dan pembekalan karier (CV, interview, FGD, psikotes) bersama eksekusi event dan tata kelola program.',

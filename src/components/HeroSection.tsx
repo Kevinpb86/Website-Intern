@@ -220,9 +220,18 @@ export function HeroSection({
                       {ALUMNI_STORIES.map((alumni) => (
                         <span
                           key={alumni.id}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0A0F18] text-[11px] font-bold text-white ${alumni.avatarBg}`}
+                          className={`inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-[#0A0F18] text-[11px] font-bold text-white ${alumni.avatarBg}`}
                         >
-                          {alumni.initials}
+                          {alumni.avatarUrl ? (
+                            <img
+                              src={alumni.avatarUrl}
+                              alt=""
+                              aria-hidden="true"
+                              className="h-full w-full object-cover object-top pt-0.5"
+                            />
+                          ) : (
+                            alumni.initials
+                          )}
                         </span>
                       ))}
                     </div>

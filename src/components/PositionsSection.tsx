@@ -1,11 +1,35 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  AtSign,
+  BarChart3,
+  Bot,
+  CalendarCheck2,
   ChevronDown,
   ChevronUp,
+  Clapperboard,
+  ClipboardList,
+  Clock,
+  Code2,
+  Database,
   Eye,
+  FolderKanban,
+  GraduationCap,
+  Handshake,
+  HeartHandshake,
+  Landmark,
+  LineChart,
   MapPin,
+  Megaphone,
+  MonitorSmartphone,
+  Palette,
+  PenTool,
+  ServerCog,
+  Share2,
   Sparkles,
+  UserSearch,
+  Users,
+  Video,
   Wallet,
 } from 'lucide-react';
 import {
@@ -15,6 +39,33 @@ import {
 } from '../data/internshipData';
 import type { InternshipPosition, TrackCategory } from '../types/internship';
 import { PositionDetailModal } from './PositionDetailModal';
+
+const ROLE_ICON_MAP: Record<string, typeof Code2> = {
+  'graphic-designer': Palette,
+  'content-writer': PenTool,
+  'social-media-officer': Share2,
+  'content-creator': Video,
+  'threads-specialist': AtSign,
+  'capcut-video-editor': Clapperboard,
+  'partnership-specialist': Handshake,
+  'community-acquisition': Megaphone,
+  'learning-development': GraduationCap,
+  'talent-acquisition': UserSearch,
+  'employee-engagement': HeartHandshake,
+  'employer-branding': Sparkles,
+  'performance-people-analytics': BarChart3,
+  'hr-generalist-admin': ClipboardList,
+  'event-management-specialist': CalendarCheck2,
+  'community-management-specialist': Users,
+  'administration-officer': FolderKanban,
+  'finance-officer': Landmark,
+  'web-developer': Code2,
+  'data-analyst': LineChart,
+  'system-administrator': ServerCog,
+  'front-end-engineer': MonitorSmartphone,
+  'back-end-engineer': Database,
+  'prompt-engineer': Bot,
+};
 
 interface PositionsSectionProps {
   activeTrack: TrackCategory;
@@ -60,9 +111,13 @@ export function PositionsSection({
           </h2>
           <p className="mt-3 w-full text-justify text-sm leading-relaxed text-slate-400 sm:text-base">
             Tersedia 24 pilihan role di bawah 5 departemen utama YouthGrowth
-            Ventures (Marketing, HR, Operations, Finance, dan IT). Pilih
-            departemen di bawah untuk melihat cakupan peran, tanggung jawab,
-            serta keahlian yang akan kamu pelajari.
+            Ventures, yaitu Marketing, HR, Operations, Finance, dan IT, yang
+            dirancang bagi pelajar, gap year, mahasiswa semua jurusan, hingga
+            fresh graduate untuk berkontribusi pada proyek nyata selama kurang
+            lebih 2 bulan secara 100% WFH. Pilih tab departemen di bawah untuk
+            menelusuri ringkasan peran, rincian tanggung jawab, kualifikasi,
+            keahlian yang akan dipelajari (You will learn), serta fasilitas uang
+            saku dan 4 e-sertifikat resmi di setiap posisi.
           </p>
         </div>
 
@@ -145,94 +200,175 @@ export function PositionsSection({
 
         {/* Positions Grid */}
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visiblePositions.map((position) => (
-            <article
-              key={position.id}
-              className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B1019]/95 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#2DC3E4]/45 hover:shadow-2xl hover:shadow-[#073C8A]/35"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-[#145BAB]/45 bg-[#073C8A]/35 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#2DC3E4]">
-                    {position.track}
-                  </span>
-                  <span className="font-mono text-[11px] font-medium text-[#88CF71]">
-                    {position.duration}
-                  </span>
-                </div>
+          {visiblePositions.map((position) => {
+            const RoleIcon = ROLE_ICON_MAP[position.id] ?? Code2;
+            const isGreenAccent =
+              DEPARTMENT_OVERVIEWS[position.track].accentType === 'green';
 
-                <h3 className="mt-4 text-xl font-bold text-white transition-colors group-hover:text-[#00DFFF]">
-                  {position.title}
-                </h3>
+            return (
+              <article
+                key={position.id}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1624] via-[#0A101B] to-[#060910] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${
+                  isGreenAccent
+                    ? 'hover:border-[#80CA69]/50 hover:shadow-2xl hover:shadow-[#042F1E]/40'
+                    : 'hover:border-[#2DC3E4]/50 hover:shadow-2xl hover:shadow-[#073C8A]/40'
+                }`}
+              >
+                {/* Top Luminous Hairline Edge */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent ${
+                    isGreenAccent ? 'via-[#88CF71]/85' : 'via-[#00DFFF]/85'
+                  } to-transparent opacity-45 transition-opacity duration-300 group-hover:opacity-100`}
+                />
 
-                <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] sm:flex-nowrap">
-                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/8 bg-white/[0.03] px-2 py-1 text-slate-300">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#2DC3E4]" />
-                    100% WFH
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-[#80CA69]/30 bg-[#042F1E]/70 px-2 py-1 font-medium text-[#88CF71]">
-                    <Wallet className="h-3 w-3 shrink-0" />
-                    {position.allowance}
-                  </span>
-                </div>
+                {/* Top-Right Ambient Spotlight Glow */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full blur-3xl opacity-35 transition-opacity duration-300 group-hover:opacity-85 ${
+                    isGreenAccent ? 'bg-[#418D4D]/22' : 'bg-[#145BAB]/25'
+                  }`}
+                />
 
-                <p className="mt-3.5 text-justify text-sm leading-relaxed text-slate-400">
-                  {position.summary}
-                </p>
-
-                <div className="mt-4">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    You will learn:
-                  </p>
-                  <div className="marquee-wrapper mt-2 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_94%,transparent)]">
-                    <div className="animate-yg-marquee-slow items-center">
-                      <div className="flex items-center gap-1.5 pr-1.5">
-                        {position.youWillLearn.map((skill) => (
-                          <span
-                            key={skill}
-                            className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#05070B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                      <div
-                        aria-hidden="true"
-                        className="flex items-center gap-1.5 pr-1.5"
+                <div className="relative">
+                  {/* Top Header: Role Icon + Department Pill + Duration Pill */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-inner transition-colors ${
+                          isGreenAccent
+                            ? 'border-[#80CA69]/35 bg-[#042F1E]/75 text-[#88CF71] group-hover:border-[#80CA69]/60'
+                            : 'border-[#145BAB]/45 bg-[#073C8A]/50 text-[#2DC3E4] group-hover:border-[#2DC3E4]/60'
+                        }`}
                       >
-                        {position.youWillLearn.map((skill) => (
-                          <span
-                            key={`${skill}-dup`}
-                            className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#05070B] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300"
-                          >
-                            {skill}
-                          </span>
-                        ))}
+                        <RoleIcon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10.5px] font-semibold ${
+                          isGreenAccent
+                            ? 'border-[#80CA69]/35 bg-[#042F1E]/65 text-[#88CF71]'
+                            : 'border-[#145BAB]/45 bg-[#073C8A]/40 text-[#2DC3E4]'
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isGreenAccent ? 'bg-[#88CF71]' : 'bg-[#00DFFF]'
+                          }`}
+                        />
+                        {position.track}
+                      </span>
+                    </div>
+
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-[#04060A]/90 px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300">
+                      <Clock
+                        className={`h-3 w-3 shrink-0 ${
+                          isGreenAccent ? 'text-[#88CF71]' : 'text-[#2DC3E4]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {position.duration}
+                    </span>
+                  </div>
+
+                  <h3
+                    className={`mt-4 text-[1.08rem] font-bold leading-snug text-white transition-colors lg:min-h-[3rem] ${
+                      isGreenAccent
+                        ? 'group-hover:text-[#88CF71]'
+                        : 'group-hover:text-[#00DFFF]'
+                    }`}
+                  >
+                    {position.title}
+                  </h3>
+
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] sm:flex-nowrap">
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/8 bg-[#04060A]/80 px-2.5 py-1 text-slate-300">
+                      <MapPin className="h-3 w-3 shrink-0 text-[#2DC3E4]" />
+                      100% WFH
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-[#80CA69]/30 bg-[#042F1E]/70 px-2.5 py-1 font-medium text-[#88CF71]">
+                      <Wallet className="h-3 w-3 shrink-0" />
+                      {position.allowance}
+                    </span>
+                  </div>
+
+                  <p className="mt-3.5 text-justify text-[13.5px] leading-relaxed text-slate-300/90 lg:min-h-[6.8rem]">
+                    {position.summary}
+                  </p>
+                </div>
+
+                {/* Recessed Bento Footer: You Will Learn + Action Buttons */}
+                <div className="relative mt-5">
+                  <div className="rounded-xl border border-white/8 bg-[#04060A]/95 bg-dot-matrix p-3.5">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/8 pb-2 font-mono text-[10px]">
+                      <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider text-slate-400">
+                        <Sparkles
+                          className={`h-3 w-3 shrink-0 ${
+                            isGreenAccent ? 'text-[#88CF71]' : 'text-[#2DC3E4]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        YOU WILL LEARN
+                      </span>
+                      <span
+                        className={`font-semibold ${
+                          isGreenAccent ? 'text-[#88CF71]' : 'text-[#2DC3E4]'
+                        }`}
+                      >
+                        {position.youWillLearn.length} Fokus
+                      </span>
+                    </div>
+
+                    <div className="marquee-wrapper mt-2.5 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_94%,transparent)]">
+                      <div className="animate-yg-marquee-slow items-center">
+                        <div className="flex items-center gap-1.5 pr-1.5">
+                          {position.youWillLearn.map((skill) => (
+                            <span
+                              key={skill}
+                              className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B1019] px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                        <div
+                          aria-hidden="true"
+                          className="flex items-center gap-1.5 pr-1.5"
+                        >
+                          {position.youWillLearn.map((skill) => (
+                            <span
+                              key={`${skill}-dup`}
+                              className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B1019] px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              <div className="mt-6 flex items-center gap-2.5 border-t border-white/8 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setDetailPosition(position)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-white/5 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
-                >
-                  <Eye className="h-3.5 w-3.5 text-[#2DC3E4]" />
-                  Detail Role
-                </button>
-                <a
-                  href="#daftar"
-                  onClick={() => onSelectPosition(position.id)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#80CA69] px-3.5 py-2.5 text-xs font-bold text-[#030A06] shadow-md shadow-[#042F1E]/40 transition-all hover:bg-[#88CF71]"
-                >
-                  Lamar
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  <div className="mt-3.5 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setDetailPosition(position)}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#04060A]/80 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#2DC3E4]/50 hover:bg-[#073C8A]/45 hover:text-white"
+                    >
+                      <Eye className="h-3.5 w-3.5 text-[#2DC3E4]" />
+                      Detail Role
+                    </button>
+                    <a
+                      href="#daftar"
+                      onClick={() => onSelectPosition(position.id)}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#80CA69] to-[#88CF71] px-3.5 py-2.5 text-xs font-bold text-[#030A06] shadow-[0_0_20px_-6px_rgba(128,202,105,0.6)] transition-all hover:brightness-105"
+                    >
+                      Lamar
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {/* Toggle all 24 positions on Semua tab */}

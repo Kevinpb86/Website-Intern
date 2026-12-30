@@ -245,8 +245,9 @@ export function RegistrationSection({
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#88CF71]" />
                   <span>
-                    Pastikan email dan nomor WhatsApp aktif untuk undangan Study
-                    Case &amp; Interview HR.
+                    Pastikan email dan nomor WhatsApp aktif untuk pengumuman
+                    Announcement (Stage 1), jadwal Interview, hingga Final
+                    Announcement.
                   </span>
                 </li>
               </ul>
@@ -632,7 +633,7 @@ export function RegistrationSection({
                     </div>
 
                     <div>
-                      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300">
+                      <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-300">
                         <input
                           type="checkbox"
                           checked={form.agreed}
