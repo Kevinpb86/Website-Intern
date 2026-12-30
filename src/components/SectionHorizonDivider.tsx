@@ -85,12 +85,12 @@ export function SectionHorizonDivider({
   return (
     <div
       aria-hidden="true"
-      className="relative h-16 w-full overflow-hidden select-none sm:h-24"
+      className="relative h-12 w-full overflow-hidden select-none sm:h-20 md:h-24"
       style={{ backgroundColor: fromBg }}
     >
       {/* 3D Atmospheric Horizon Halo positioned along the curve */}
       <div
-        className={`pointer-events-none absolute h-24 w-[76%] rounded-full blur-2xl sm:h-28 ${spec.haloPosClass}`}
+        className={`pointer-events-none absolute h-20 w-[88%] rounded-full sm:h-28 sm:w-[80%] md:h-32 ${spec.haloPosClass}`}
         style={{
           background:
             variant === 'green-to-blue'

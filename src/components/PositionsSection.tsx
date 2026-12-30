@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight,
+  ArrowUpRight,
   AtSign,
   BarChart3,
   Bot,
@@ -24,6 +24,7 @@ import {
   MonitorSmartphone,
   Palette,
   PenTool,
+  Search,
   ServerCog,
   Share2,
   Sparkles,
@@ -31,14 +32,26 @@ import {
   Users,
   Video,
   Wallet,
+  X,
 } from 'lucide-react';
 import {
   DEPARTMENT_OVERVIEWS,
   INTERNSHIP_POSITIONS,
+  PROGRAM_CONFIG,
   TRACK_CATEGORIES,
 } from '../data/internshipData';
 import type { InternshipPosition, TrackCategory } from '../types/internship';
-import { PositionDetailModal } from './PositionDetailModal';
+import { getUrlParam, updateUrlParam } from '../utils/urlParams';
+
+const PositionDetailModal = lazy(() =>
+  import('./PositionDetailModal').then((m) => ({
+    default: m.PositionDetailModal,
+  }))
+);
+
+const preloadDetailModal = () => {
+  void import('./PositionDetailModal');
+};
 
 const ROLE_ICON_MAP: Record<string, typeof Code2> = {
   'graphic-designer': Palette,
@@ -69,28 +82,104 @@ const ROLE_ICON_MAP: Record<string, typeof Code2> = {
 
 interface PositionsSectionProps {
   activeTrack: TrackCategory;
+  searchQuery: string;
   onChangeTrack: (track: TrackCategory) => void;
-  onSelectPosition: (positionId: string) => void;
+  onChangeSearch: (query: string) => void;
 }
 
 export function PositionsSection({
   activeTrack,
+  searchQuery,
   onChangeTrack,
-  onSelectPosition,
+  onChangeSearch,
 }: PositionsSectionProps) {
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [showAllRoles, setShowAllRoles] = useState(false);
   const [detailPosition, setDetailPosition] =
-    useState<InternshipPosition | null>(null);
+    useState<InternshipPosition | null>(() => {
+      const roleId = getUrlParam('role');
+      return roleId
+        ? INTERNSHIP_POSITIONS.find((pos) => pos.id === roleId) ?? null
+        : null;
+    });
+
+  // Focus role searchbox when pressing '/' outside interactive inputs or open modal.
+  useEffect(() => {
+    const handleGlobalKey = (event: KeyboardEvent) => {
+      if (
+        event.key !== '/' ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        detailPosition
+      ) {
+        return;
+      }
+
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, [detailPosition]);
+
+  const handleSetDetailPosition = (position: InternshipPosition | null) => {
+    setDetailPosition(position);
+    updateUrlParam('role', position?.id ?? null);
+  };
 
   const trackPositions =
     activeTrack === 'Semua'
       ? INTERNSHIP_POSITIONS
       : INTERNSHIP_POSITIONS.filter((pos) => pos.track === activeTrack);
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredPositions = normalizedQuery
+    ? trackPositions.filter(
+        (pos) =>
+          pos.title.toLowerCase().includes(normalizedQuery) ||
+          pos.track.toLowerCase().includes(normalizedQuery) ||
+          pos.summary.toLowerCase().includes(normalizedQuery) ||
+          pos.youWillLearn.some((skill) =>
+            skill.toLowerCase().includes(normalizedQuery)
+          )
+      )
+    : trackPositions;
+
   const visiblePositions =
-    activeTrack === 'Semua' && !showAllRoles
-      ? trackPositions.filter((pos) => pos.featured)
-      : trackPositions;
+    activeTrack === 'Semua' && !showAllRoles && !normalizedQuery
+      ? filteredPositions.filter((pos) => pos.featured)
+      : filteredPositions;
+
+  const navigationPool =
+    detailPosition &&
+    filteredPositions.some((pos) => pos.id === detailPosition.id)
+      ? filteredPositions
+      : INTERNSHIP_POSITIONS;
+  const currentModalIndex = detailPosition
+    ? navigationPool.findIndex((pos) => pos.id === detailPosition.id)
+    : -1;
+
+  const handleNavigateDetail = (direction: 'prev' | 'next') => {
+    if (navigationPool.length === 0 || currentModalIndex < 0) return;
+    const offset = direction === 'next' ? 1 : -1;
+    const nextIdx =
+      (currentModalIndex + offset + navigationPool.length) %
+      navigationPool.length;
+    handleSetDetailPosition(navigationPool[nextIdx]);
+  };
 
   const activeDeptInfo =
     activeTrack !== 'Semua' ? DEPARTMENT_OVERVIEWS[activeTrack] : null;
@@ -98,14 +187,14 @@ export function PositionsSection({
   return (
     <section
       id="posisi"
-      className="relative bg-[#070B12] bg-dot-matrix pt-10 pb-16 sm:pt-12 sm:pb-22"
+      className="relative overflow-x-clip bg-[#070B12] bg-dot-matrix pt-8 pb-14 sm:pt-12 sm:pb-22"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
           <span className="inline-flex items-center rounded-full border border-[#80CA69]/35 bg-[#042F1E]/60 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#88CF71]">
             Role Overview &bull; 5 Departemen Growthernship
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
+          <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
             Temukan posisi magang yang sesuai dengan{' '}
             <span className="text-gradient-gb">minatmu</span>
           </h2>
@@ -121,12 +210,12 @@ export function PositionsSection({
           </p>
         </div>
 
-        {/* Segmented Department Filter Bar */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Segmented Department Filter Bar + Quick Role Search */}
+        <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label="Filter departemen Growthernship"
-            className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0B1019] p-1.5 shadow-lg shadow-black/30"
+            className="flex w-full flex-wrap items-center gap-1.5 rounded-2xl border border-white/10 bg-[#0B1019] p-1.5 shadow-lg shadow-black/30 sm:inline-flex sm:w-auto"
           >
             {TRACK_CATEGORIES.map((track) => {
               const count =
@@ -162,19 +251,56 @@ export function PositionsSection({
             })}
           </div>
 
-          <p className="font-mono text-xs text-slate-400">
-            Menampilkan{' '}
-            <span className="font-semibold text-[#88CF71]">
-              {visiblePositions.length}
-            </span>{' '}
-            dari {trackPositions.length} role
-          </p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between lg:justify-end lg:gap-3">
+            <div className="relative w-full sm:w-64">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                ref={searchInputRef}
+                type="text"
+                role="searchbox"
+                aria-label="Cari posisi atau keahlian magang"
+                aria-keyshortcuts="/"
+                placeholder="Cari role atau skill..."
+                value={searchQuery}
+                onChange={(e) => onChangeSearch(e.target.value)}
+                className="w-full rounded-xl border border-white/12 bg-[#0B1019] py-2 pr-9 pl-9 text-xs text-white placeholder:text-slate-400 transition-colors focus:border-[#2DC3E4] focus:ring-2 focus:ring-[#2DC3E4]/20 focus:outline-none"
+              />
+              {searchQuery ? (
+                <button
+                  type="button"
+                  aria-label="Hapus kata kunci pencarian"
+                  onClick={() => onChangeSearch('')}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DC3E4]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              ) : (
+                <kbd
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-white/12 bg-[#04060A] px-1.5 py-0.5 font-mono text-[10px] text-slate-400 sm:inline-flex"
+                >
+                  /
+                </kbd>
+              )}
+            </div>
+
+            <p className="shrink-0 font-mono text-xs text-slate-400">
+              Menampilkan{' '}
+              <span className="font-semibold text-[#88CF71]">
+                {visiblePositions.length}
+              </span>{' '}
+              dari {filteredPositions.length} role
+            </p>
+          </div>
         </div>
 
         {/* Department Summary Banner (when a specific department is selected) */}
         {activeDeptInfo && (
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#145BAB]/40 bg-gradient-to-r from-[#073C8A]/25 via-[#0B1019] to-[#042F1E]/35 p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
+          <div className="mt-5 rounded-2xl border border-[#145BAB]/40 bg-gradient-to-r from-[#073C8A]/25 via-[#0B1019] to-[#042F1E]/35 p-5">
+            <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#88CF71]" />
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#2DC3E4]">
@@ -184,16 +310,6 @@ export function PositionsSection({
               <p className="text-justify text-sm leading-relaxed text-slate-300">
                 {activeDeptInfo.description}
               </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-1.5 sm:max-w-[210px] sm:justify-end">
-              {activeDeptInfo.highlightTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-lg border border-white/10 bg-[#04060A] px-2.5 py-1 font-mono text-[10px] font-medium text-slate-300"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
         )}
@@ -208,7 +324,7 @@ export function PositionsSection({
             return (
               <article
                 key={position.id}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1624] via-[#0A101B] to-[#060910] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 ${
+                className={`contain-card yg-hover-lift group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1624] via-[#0A101B] to-[#060910] p-5 sm:p-6 transition-[transform,border-color,box-shadow] duration-300 ${
                   isGreenAccent
                     ? 'hover:border-[#80CA69]/50 hover:shadow-2xl hover:shadow-[#042F1E]/40'
                     : 'hover:border-[#2DC3E4]/50 hover:shadow-2xl hover:shadow-[#073C8A]/40'
@@ -225,14 +341,16 @@ export function PositionsSection({
                 {/* Top-Right Ambient Spotlight Glow */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full blur-3xl opacity-35 transition-opacity duration-300 group-hover:opacity-85 ${
-                    isGreenAccent ? 'bg-[#418D4D]/22' : 'bg-[#145BAB]/25'
+                  className={`pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full opacity-35 transition-opacity duration-300 group-hover:opacity-85 ${
+                    isGreenAccent
+                      ? 'bg-[radial-gradient(circle,rgba(65,141,77,0.24)_0%,transparent_70%)]'
+                      : 'bg-[radial-gradient(circle,rgba(20,91,171,0.26)_0%,transparent_70%)]'
                   }`}
                 />
 
                 <div className="relative">
                   {/* Top Header: Role Icon + Department Pill + Duration Pill */}
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span
                         className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-inner transition-colors ${
@@ -322,12 +440,15 @@ export function PositionsSection({
                       <div className="animate-yg-marquee-slow items-center">
                         <div className="flex items-center gap-1.5 pr-1.5">
                           {position.youWillLearn.map((skill) => (
-                            <span
+                            <button
                               key={skill}
-                              className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B1019] px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300"
+                              type="button"
+                              onClick={() => onChangeSearch(skill)}
+                              title={`Filter role dengan keahlian ${skill}`}
+                              className="shrink-0 whitespace-nowrap rounded-lg border border-white/10 bg-[#0B1019] px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300 transition-colors hover:border-[#2DC3E4]/50 hover:text-white"
                             >
                               {skill}
-                            </span>
+                            </button>
                           ))}
                         </div>
                         <div
@@ -350,19 +471,26 @@ export function PositionsSection({
                   <div className="mt-3.5 flex items-center gap-2.5">
                     <button
                       type="button"
-                      onClick={() => setDetailPosition(position)}
+                      onMouseEnter={preloadDetailModal}
+                      onFocus={preloadDetailModal}
+                      onClick={() => handleSetDetailPosition(position)}
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/12 bg-[#04060A]/80 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-[#2DC3E4]/50 hover:bg-[#073C8A]/45 hover:text-white"
                     >
                       <Eye className="h-3.5 w-3.5 text-[#2DC3E4]" />
                       Detail Role
                     </button>
                     <a
-                      href="#daftar"
-                      onClick={() => onSelectPosition(position.id)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#80CA69] to-[#88CF71] px-3.5 py-2.5 text-xs font-bold text-[#030A06] shadow-[0_0_20px_-6px_rgba(128,202,105,0.6)] transition-all hover:brightness-105"
+                      href={PROGRAM_CONFIG.linktreeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Daftar ${position.title} via Linktree resmi YouthGrowth (tab baru)`}
+                      aria-label={`Lamar posisi ${position.title} via Linktree resmi YouthGrowth`}
+                      className="group/apply inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#A8E591]/55 bg-gradient-to-b from-[#94DC7C] via-[#80CA69] to-[#62AD4C] px-3.5 py-2 text-xs font-bold text-[#031208] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_0_#2A611E,0_8px_18px_-5px_rgba(128,202,105,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_3px_0_#2A611E,0_12px_24px_-4px_rgba(136,207,113,0.75)] active:translate-y-0.5 active:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_0_#2A611E]"
                     >
-                      Lamar
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <span>Lamar</span>
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#031208]/12 shadow-[inset_0_1px_1px_rgba(3,18,8,0.22),0_1px_0_rgba(255,255,255,0.35)] transition-transform duration-200 group-hover/apply:scale-105">
+                        <ArrowUpRight className="h-3 w-3 stroke-[2.5] text-[#031208] transition-transform duration-200 group-hover/apply:translate-x-0.5 group-hover/apply:-translate-y-0.5" />
+                      </span>
                     </a>
                   </div>
                 </div>
@@ -371,8 +499,30 @@ export function PositionsSection({
           })}
         </div>
 
+        {visiblePositions.length === 0 && (
+          <div className="mt-6 flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0A0F18]/90 px-6 py-10 text-center">
+            <Search className="h-8 w-8 text-slate-400" aria-hidden="true" />
+            <p className="mt-3 text-sm font-semibold text-white">
+              Tidak ada posisi yang cocok dengan &ldquo;{searchQuery}&rdquo;
+            </p>
+            <p className="mt-1 text-xs text-slate-400">
+              Coba kata kunci lain atau tampilkan semua departemen.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                onChangeSearch('');
+                onChangeTrack('Semua');
+              }}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#2DC3E4]/40 bg-[#073C8A]/40 px-4 py-2 text-xs font-semibold text-[#2DC3E4] transition-colors hover:bg-[#145BAB] hover:text-white"
+            >
+              Reset Pencarian &amp; Filter
+            </button>
+          </div>
+        )}
+
         {/* Toggle all 24 positions on Semua tab */}
-        {activeTrack === 'Semua' && (
+        {activeTrack === 'Semua' && !normalizedQuery && (
           <div className="mt-8 flex justify-center">
             <button
               type="button"
@@ -395,11 +545,19 @@ export function PositionsSection({
         )}
       </div>
 
-      <PositionDetailModal
-        position={detailPosition}
-        onClose={() => setDetailPosition(null)}
-        onApply={onSelectPosition}
-      />
+      <Suspense fallback={null}>
+        <PositionDetailModal
+          position={detailPosition}
+          onClose={() => handleSetDetailPosition(null)}
+          onNavigate={handleNavigateDetail}
+          currentIndex={currentModalIndex}
+          totalCount={navigationPool.length}
+          onSelectSkill={(skill) => {
+            onChangeSearch(skill);
+            handleSetDetailPosition(null);
+          }}
+        />
+      </Suspense>
     </section>
   );
 }

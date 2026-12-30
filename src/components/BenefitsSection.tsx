@@ -66,11 +66,11 @@ export function BenefitsSection() {
   return (
     <section
       id="tentang"
-      className="relative bg-[#04060A] pt-10 pb-16 sm:pt-12 sm:pb-22"
+      className="relative overflow-hidden bg-[#04060A] pt-8 pb-14 sm:pt-12 sm:pb-22"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 left-1/2 h-80 w-3/4 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#418D4D]/12 via-transparent to-[#145BAB]/14 blur-3xl"
+        className="pointer-events-none absolute top-16 left-1/2 h-96 w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(65,141,77,0.12)_0%,rgba(20,91,171,0.10)_50%,transparent_72%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -78,7 +78,7 @@ export function BenefitsSection() {
           <span className="inline-flex items-center gap-2 rounded-full border border-[#145BAB]/40 bg-[#073C8A]/35 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DC3E4]">
             Tentang YouthGrowth &amp; Special Benefits
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
+          <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
             Mengenal <span className="text-gradient-gb">Growthernship</span>{' '}
             dari {PROGRAM_CONFIG.brandName}
           </h2>
@@ -88,29 +88,29 @@ export function BenefitsSection() {
         </div>
 
         {/* Modern Interactive Bento Grid */}
-        <div className="mt-12 grid gap-4 lg:grid-cols-12">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-12">
           {/* Featured Card 1: Guaranteed Career Support & Career Prep */}
-          <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1522] to-[#080C14] p-6 transition-all duration-300 hover:border-[#80CA69]/45 hover:shadow-2xl hover:shadow-[#042F1E]/40 sm:p-7 lg:col-span-6">
+          <article className="contain-card group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1522] to-[#080C14] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[#80CA69]/45 hover:shadow-2xl hover:shadow-[#042F1E]/40 sm:col-span-12 sm:p-7 lg:col-span-6">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#88CF71]/75 to-transparent opacity-60 transition-opacity group-hover:opacity-100"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#418D4D]/18 blur-3xl transition-opacity duration-300 group-hover:opacity-100 opacity-65"
+              className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(65,141,77,0.2)_0%,transparent_70%)] opacity-65 transition-opacity duration-300 group-hover:opacity-100"
             />
 
             <div className="relative">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#80CA69]/35 bg-[#042F1E]/70 text-[#88CF71] shadow-inner">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#80CA69]/35 bg-[#042F1E]/70 text-[#88CF71] shadow-inner sm:h-11 sm:w-11">
                     <Users className="h-5 w-5" />
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-slate-400">
-                    01 &bull; CAREER PREPARATION
+                  <span className="font-mono text-[10.5px] font-medium text-slate-400 sm:text-[11px]">
+                    01 &bull; CAREER PREP
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#80CA69]/35 bg-[#042F1E]/60 px-3 py-1 font-mono text-[11px] font-semibold text-[#88CF71]">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#80CA69]/35 bg-[#042F1E]/60 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#88CF71] sm:px-3 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#88CF71]" />
                   {featuredBenefits[0].highlight}
                 </span>
@@ -125,11 +125,11 @@ export function BenefitsSection() {
             </div>
 
             {/* Nested Visual Widget: 4 Career Prep Benefits + Mentor Goal */}
-            <div className="relative mt-6 flex flex-1 flex-col justify-between rounded-xl border border-white/10 bg-[#05070B]/95 bg-dot-matrix p-4">
+            <div className="relative mt-5 flex flex-1 flex-col justify-between rounded-xl border border-white/10 bg-[#05070B]/95 bg-dot-matrix p-3.5 sm:mt-6 sm:p-4">
               <div>
-                <div className="flex items-center justify-between border-b border-white/8 pb-3 font-mono text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3 font-mono text-xs">
                   <span className="flex items-center gap-2 text-slate-300">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#88CF71]" />
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#88CF71]" />
                     career-prep/support-system
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-[#042F1E]/80 px-2 py-0.5 text-[10px] font-semibold text-[#88CF71]">
@@ -142,11 +142,11 @@ export function BenefitsSection() {
                   {CAREER_PREP_ITEMS.map((item) => (
                     <div
                       key={item.label}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-white/8 bg-[#0A0F18] px-3 py-2.5"
+                      className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-white/8 bg-[#0A0F18] px-2.5 py-2.5"
                     >
-                      <span className="flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-white">
+                      <span className="flex min-w-0 items-center gap-1.5 text-[11px] leading-tight font-semibold text-white">
                         <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#88CF71]" />
-                        <span className="truncate">{item.label}</span>
+                        <span>{item.label}</span>
                       </span>
                       <span className="shrink-0 rounded bg-[#042F1E]/80 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#88CF71]">
                         {item.tag}
@@ -156,9 +156,9 @@ export function BenefitsSection() {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
+              <div className="mt-3 flex flex-col gap-0.5 font-mono text-[10px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <span className="shrink-0">Goal Kami:</span>
-                <span className="truncate text-[#88CF71]">
+                <span className="text-[#88CF71]">
                   Mentor dari dream company sampai dapat kerja
                 </span>
               </div>
@@ -166,27 +166,27 @@ export function BenefitsSection() {
           </article>
 
           {/* Featured Card 2: Real Project + Career & Income Progression */}
-          <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1522] to-[#080C14] p-6 transition-all duration-300 hover:border-[#2DC3E4]/45 hover:shadow-2xl hover:shadow-[#073C8A]/35 sm:p-7 lg:col-span-6">
+          <article className="contain-card group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0E1522] to-[#080C14] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[#2DC3E4]/45 hover:shadow-2xl hover:shadow-[#073C8A]/35 sm:col-span-12 sm:p-7 lg:col-span-6">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00DFFF]/75 to-transparent opacity-60 transition-opacity group-hover:opacity-100"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[#145BAB]/22 blur-3xl transition-opacity duration-300 group-hover:opacity-100 opacity-65"
+              className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(20,91,171,0.24)_0%,transparent_70%)] opacity-65 transition-opacity duration-300 group-hover:opacity-100"
             />
 
             <div className="relative">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#145BAB]/45 bg-[#073C8A]/50 text-[#2DC3E4] shadow-inner">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#145BAB]/45 bg-[#073C8A]/50 text-[#2DC3E4] shadow-inner sm:h-11 sm:w-11">
                     <Rocket className="h-5 w-5" />
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-slate-400">
+                  <span className="font-mono text-[10.5px] font-medium text-slate-400 sm:text-[11px]">
                     02 &bull; CAREER &amp; INCOME
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#145BAB]/45 bg-[#073C8A]/40 px-3 py-1 font-mono text-[11px] font-semibold text-[#2DC3E4]">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#145BAB]/45 bg-[#073C8A]/40 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#2DC3E4] sm:px-3 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00DFFF]" />
                   {featuredBenefits[1].highlight}
                 </span>
@@ -201,10 +201,10 @@ export function BenefitsSection() {
             </div>
 
             {/* Nested Visual Widget: Interactive Career & Income Track */}
-            <div className="relative mt-6 flex flex-1 flex-col justify-between rounded-xl border border-white/10 bg-[#05070B]/95 bg-dot-matrix p-4">
-              <div className="flex items-center justify-between border-b border-white/8 pb-3 font-mono text-xs">
+            <div className="relative mt-5 flex flex-1 flex-col justify-between rounded-xl border border-white/10 bg-[#05070B]/95 bg-dot-matrix p-3.5 sm:mt-6 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3 font-mono text-xs">
                 <span className="flex items-center gap-2 text-slate-300">
-                  <GitBranch className="h-3.5 w-3.5 text-[#2DC3E4]" />
+                  <GitBranch className="h-3.5 w-3.5 shrink-0 text-[#2DC3E4]" />
                   growthernship/career-path
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-[#042F1E]/80 px-2 py-0.5 text-[10px] font-semibold text-[#88CF71]">
@@ -213,7 +213,7 @@ export function BenefitsSection() {
                 </span>
               </div>
 
-              <div className="mt-3.5 grid grid-cols-3 gap-2">
+              <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {PIPELINE_STEPS.map((step, stepIdx) => {
                   const isActive = activePipelineStep === step.id;
                   return (
@@ -240,7 +240,7 @@ export function BenefitsSection() {
                           }`}
                         />
                       </div>
-                      <p className="mt-1.5 text-[11px] font-bold whitespace-nowrap text-white">
+                      <p className="mt-1.5 text-[11px] leading-tight font-bold text-white">
                         {step.label}
                       </p>
                       <p className="mt-0.5 text-[10px] leading-snug text-slate-400">
@@ -251,9 +251,9 @@ export function BenefitsSection() {
                 })}
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[10px] text-slate-400">
+              <div className="mt-3 flex flex-col gap-0.5 font-mono text-[10px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <span className="shrink-0">Jalur Lanjutan:</span>
-                <span className="truncate text-[#2DC3E4]">
+                <span className="text-[#2DC3E4]">
                   {currentPipeline.summary}
                 </span>
               </div>
@@ -267,7 +267,7 @@ export function BenefitsSection() {
             return (
               <article
                 key={benefit.id}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0D131E] to-[#080C13] p-4 transition-all duration-300 hover:-translate-y-0.5 sm:col-span-6 sm:p-5 lg:col-span-3 ${
+                className={`contain-card yg-hover-lift-sm group relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0D131E] to-[#080C13] p-4 transition-[transform,border-color,box-shadow] duration-300 sm:col-span-6 sm:p-5 lg:col-span-3 ${
                   isGreen
                     ? 'hover:border-[#80CA69]/45 hover:shadow-lg hover:shadow-[#042F1E]/35'
                     : 'hover:border-[#2DC3E4]/45 hover:shadow-lg hover:shadow-[#073C8A]/35'

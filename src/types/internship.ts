@@ -13,7 +13,6 @@ export interface DepartmentOverview {
   label: string;
   description: string;
   roleCount: number;
-  highlightTags: string[];
   accentType: 'green' | 'blue';
 }
 
@@ -85,6 +84,7 @@ export interface InternProject {
   id: string;
   title: string;
   category: string;
+  targetTrack: DepartmentTrack;
   iconName: ProjectIconName;
   internRole: string;
   summary: string;

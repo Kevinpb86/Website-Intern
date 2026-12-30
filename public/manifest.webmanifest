@@ -1,0 +1,17 @@
+{
+  "name": "Growthernship by YouthGrowth Ventures",
+  "short_name": "Growthernship",
+  "description": "Program magang resmi berbasis proyek (100% WFH) dari YouthGrowth Ventures dengan 24 role di 5 departemen.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060A",
+  "theme_color": "#04060A",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon-yg.png",
+      "sizes": "149x149",
+      "type": "image/png"
+    }
+  ]
+}

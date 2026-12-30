@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Check,
   Lightbulb,
   Sparkles,
@@ -10,7 +11,7 @@ import cvScreeningIcon from '../assets/cv-screening-icon.png';
 import finalAnnouncementIcon from '../assets/final-announcement-icon.png';
 import interviewProcessIcon from '../assets/interview-process-icon.png';
 import registrationIcon from '../assets/registration-icon.png';
-import { SELECTION_STAGES } from '../data/internshipData';
+import { PROGRAM_CONFIG, SELECTION_STAGES } from '../data/internshipData';
 import type { SelectionStage, TimelineIconName } from '../types/internship';
 
 const TIMELINE_ICON_MAP: Record<
@@ -66,16 +67,26 @@ function TimelineStageCard({
 
   return (
     <article
+      role="button"
+      tabIndex={0}
+      aria-pressed={isSelected}
+      aria-label={`Tahap ${stage.step}: ${stage.title}`}
       onMouseEnter={() => onSelect(stage.step)}
       onClick={() => onSelect(stage.step)}
-      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-6 transition-all duration-300 ${
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onSelect(stage.step);
+        }
+      }}
+      className={`contain-card yg-hover-lift-sm group relative flex min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-5 sm:p-6 transition-[transform,border-color,box-shadow,background-color] duration-300 ${
         isSelected
           ? isGreenAccent
             ? '-translate-y-1 border-[#80CA69]/55 bg-gradient-to-b from-[#101A26] via-[#0B121D] to-[#070B12] shadow-[0_22px_50px_-15px_rgba(65,141,77,0.38)]'
             : '-translate-y-1 border-[#2DC3E4]/55 bg-gradient-to-b from-[#0E1828] via-[#0A111D] to-[#070B12] shadow-[0_22px_50px_-15px_rgba(20,91,171,0.45)]'
           : isCompleted
-            ? 'border-white/15 bg-gradient-to-b from-[#0D1420] to-[#070B12] hover:-translate-y-0.5 hover:border-[#80CA69]/40'
-            : 'border-white/10 bg-gradient-to-b from-[#0C121D] to-[#070B12] hover:-translate-y-0.5 hover:border-[#2DC3E4]/40'
+            ? 'border-white/15 bg-gradient-to-b from-[#0D1420] to-[#070B12] hover:border-[#80CA69]/40'
+            : 'border-white/10 bg-gradient-to-b from-[#0C121D] to-[#070B12] hover:border-[#2DC3E4]/40'
       } ${className}`}
     >
       {/* Top Luminous Hairline Edge */}
@@ -91,8 +102,10 @@ function TimelineStageCard({
       {/* Top-Right Radial Spotlight Glow */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute -top-20 -right-16 h-44 w-44 rounded-full blur-3xl transition-opacity duration-300 ${
-          isGreenAccent ? 'bg-[#418D4D]/25' : 'bg-[#145BAB]/28'
+        className={`pointer-events-none absolute -top-24 -right-20 h-56 w-56 rounded-full transition-opacity duration-300 ${
+          isGreenAccent
+            ? 'bg-[radial-gradient(circle,rgba(65,141,77,0.26)_0%,transparent_70%)]'
+            : 'bg-[radial-gradient(circle,rgba(20,91,171,0.28)_0%,transparent_70%)]'
         } ${
           isSelected ? 'opacity-100' : 'opacity-35 group-hover:opacity-80'
         }`}
@@ -100,8 +113,8 @@ function TimelineStageCard({
 
       <div className="relative">
         {/* Card Header: Topic Icon + Stage Label + Status Pill */}
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <span
               className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border shadow-inner transition-all duration-300 ${
                 isGreenAccent
@@ -117,6 +130,8 @@ function TimelineStageCard({
                 src={icon.src}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className={`${icon.sizeClass} object-contain ${icon.glowClass}`}
               />
             </span>
@@ -126,7 +141,7 @@ function TimelineStageCard({
           </div>
 
           <span
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors sm:px-3 sm:text-[11px] ${
               isSelected
                 ? isGreenAccent
                   ? 'border-[#80CA69]/45 bg-[#042F1E]/80 text-[#88CF71]'
@@ -220,6 +235,7 @@ function FlowArrowBadge({
 
 export function TimelineSection() {
   const [activeStage, setActiveStage] = useState<string>(SELECTION_STAGES[0].step);
+  const railButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeIndex = Math.max(
     0,
     SELECTION_STAGES.findIndex((stage) => stage.step === activeStage),
@@ -229,18 +245,31 @@ export function TimelineSection() {
       ? (activeIndex / (SELECTION_STAGES.length - 1)) * 100
       : 0;
 
+  const handleRailArrow = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const offset = event.key === 'ArrowRight' ? 1 : -1;
+    const nextIdx =
+      (index + offset + SELECTION_STAGES.length) % SELECTION_STAGES.length;
+    setActiveStage(SELECTION_STAGES[nextIdx].step);
+    railButtonRefs.current[nextIdx]?.focus();
+  };
+
   const topRowStages = SELECTION_STAGES.slice(0, 3);
   const bottomRowStages = SELECTION_STAGES.slice(3, 5);
 
   return (
     <section
       id="alur"
-      className="relative overflow-hidden bg-[#04060A] pt-10 pb-16 sm:pt-12 sm:pb-22"
+      className="relative overflow-hidden bg-[#04060A] pt-8 pb-14 sm:pt-12 sm:pb-22"
     >
       {/* Subtle YouthGrowth Atmospheric Depth Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-32 left-1/2 h-96 w-4/5 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#418D4D]/12 via-[#2DC3E4]/8 to-[#145BAB]/14 blur-3xl"
+        className="pointer-events-none absolute top-24 left-1/2 h-[28rem] w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(45,195,228,0.12)_0%,rgba(65,141,77,0.10)_45%,transparent_72%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -248,7 +277,7 @@ export function TimelineSection() {
           <span className="inline-flex items-center rounded-full border border-[#145BAB]/40 bg-[#073C8A]/35 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2DC3E4]">
             Selection Timeline &bull; Alur Rekrutmen
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
+          <h2 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:whitespace-nowrap lg:text-[1.95rem] xl:text-[2.15rem]">
             Alur rekrutmen dari{' '}
             <span className="text-gradient-gb">
               pendaftaran hingga pengumuman akhir
@@ -285,10 +314,15 @@ export function TimelineSection() {
                   className="flex flex-col items-center gap-2 text-center"
                 >
                   <button
+                    ref={(el) => {
+                      railButtonRefs.current[index] = el;
+                    }}
                     type="button"
                     aria-current={isSelected ? 'step' : undefined}
+                    aria-label={`Tahap ${stage.step}: ${stage.title}`}
                     onMouseEnter={() => setActiveStage(stage.step)}
                     onClick={() => setActiveStage(stage.step)}
+                    onKeyDown={(event) => handleRailArrow(event, index)}
                     className={`relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-bold transition-all duration-300 ${
                       isSelected
                         ? isGreenNode
@@ -316,7 +350,7 @@ export function TimelineSection() {
                           : 'text-[#00DFFF]'
                         : isCompleted
                           ? 'text-slate-300'
-                          : 'text-slate-500 hover:text-slate-300'
+                          : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {stage.shortLabel}
@@ -416,7 +450,7 @@ export function TimelineSection() {
         </div>
 
         {/* Mobile & Tablet Grid */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:hidden">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:hidden">
           {SELECTION_STAGES.map((stage, index) => (
             <TimelineStageCard
               key={stage.step}
@@ -427,7 +461,7 @@ export function TimelineSection() {
               onSelect={setActiveStage}
               className={
                 index === SELECTION_STAGES.length - 1
-                  ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-10px)]'
+                  ? 'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-8px)]'
                   : ''
               }
             />
@@ -450,11 +484,14 @@ export function TimelineSection() {
             </p>
           </div>
           <a
-            href="#daftar"
+            href={PROGRAM_CONFIG.linktreeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Buka portal pendaftaran resmi YouthGrowth di Linktree (tab baru)"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#80CA69]/45 bg-[#80CA69]/15 px-4 py-2.5 text-sm font-semibold text-[#88CF71] transition-all hover:bg-[#80CA69] hover:text-[#030A06]"
           >
-            Mulai daftar sekarang
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Daftar via Linktree
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </div>

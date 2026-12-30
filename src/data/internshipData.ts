@@ -1,3 +1,4 @@
+import citraAvatar from '../assets/citra-avatar.png';
 import nadiaAvatar from '../assets/nadia-avatar.png';
 import rafiAvatar from '../assets/rafi-avatar.png';
 import type {
@@ -27,8 +28,12 @@ export const PROGRAM_CONFIG = {
   workModelLabel: '100% WFH (Full Remote)',
   targetAudience: 'Pelajar SMA/SMK, Gap Year, Mahasiswa & Fresh Grad',
   contactEmail: 'internship@youthgrowthventures.com',
-  instagramHandle: '@youthgrowthventures',
+  instagramHandle: '@youthgrowth_ventures',
+  instagramUrl: 'https://www.instagram.com/youthgrowth_ventures/',
   linkedinName: 'YouthGrowth Ventures',
+  linkedinUrl:
+    'https://www.linkedin.com/search/results/all/?keywords=YouthGrowth%20Ventures',
+  linktreeUrl: 'https://linktr.ee/youthgrowthventures',
   officeLocation: '100% Work From Home (Seluruh Indonesia)',
 };
 
@@ -55,7 +60,6 @@ export const DEPARTMENT_OVERVIEWS: Record<DepartmentTrack, DepartmentOverview> =
     description:
       'Roles ini berperan dalam membangun brand, audience, dan growth ecosystem YouthGrowth Ventures melalui content, distribution, dan strategic outreach.',
     roleCount: 8,
-    highlightTags: ['Content', 'Distribution', 'Outreach'],
     accentType: 'green',
   },
   HR: {
@@ -64,7 +68,6 @@ export const DEPARTMENT_OVERVIEWS: Record<DepartmentTrack, DepartmentOverview> =
     description:
       'HR Department berperan dalam membangun people system, development, dan experience di dalam ecosystem YouthGrowth Ventures — memastikan setiap individu tidak hanya bekerja, tetapi juga berkembang secara terarah.',
     roleCount: 6,
-    highlightTags: ['People System', 'Development', 'Experience'],
     accentType: 'blue',
   },
   Operations: {
@@ -73,7 +76,6 @@ export const DEPARTMENT_OVERVIEWS: Record<DepartmentTrack, DepartmentOverview> =
     description:
       'Operations berperan dalam memastikan seluruh aktivitas ecosystem berjalan terstruktur, terkoordinasi, dan impactful — dari event, community, hingga sistem internal.',
     roleCount: 3,
-    highlightTags: ['Event', 'Community', 'Internal Ops'],
     accentType: 'green',
   },
   Finance: {
@@ -82,7 +84,6 @@ export const DEPARTMENT_OVERVIEWS: Record<DepartmentTrack, DepartmentOverview> =
     description:
       'Finance berperan dalam mendukung financial thinking & sustainability dari setiap program dan inisiatif di YouthGrowth Ventures.',
     roleCount: 1,
-    highlightTags: ['Financial Thinking', 'Cashflow'],
     accentType: 'blue',
   },
   IT: {
@@ -91,7 +92,6 @@ export const DEPARTMENT_OVERVIEWS: Record<DepartmentTrack, DepartmentOverview> =
     description:
       'IT Department berperan dalam membangun dan mengembangkan digital infrastructure yang mendukung ecosystem YouthGrowth Ventures — memastikan sistem berjalan optimal, scalable, dan data-driven.',
     roleCount: 6,
-    highlightTags: ['Platform', 'Data', 'AI Prompt'],
     accentType: 'blue',
   },
 };
@@ -800,6 +800,7 @@ export const ALUMNI_STORIES: AlumniStory[] = [
     name: 'Citra Maharani',
     initials: 'CM',
     avatarBg: 'bg-gradient-to-br from-[#80CA69] via-[#2DC3E4] to-[#145BAB]',
+    avatarUrl: citraAvatar,
     department: 'HR',
     university: 'Fresh Graduate Psikologi',
     roleThen: 'Talent Acquisition Intern',
@@ -814,6 +815,7 @@ export const INTERN_PROJECTS: InternProject[] = [
     id: 'growthernship-portal',
     title: 'Pengembangan Portal Informasi & Pendaftaran Magang',
     category: 'IT Department',
+    targetTrack: 'IT',
     iconName: 'Code2',
     internRole: 'Web Developer, Front End & Prompt Engineer',
     summary:
@@ -825,6 +827,7 @@ export const INTERN_PROJECTS: InternProject[] = [
     id: 'youth-campaign-reels',
     title: 'Kampanye Konten Digital & Kolaborasi Ekosistem',
     category: 'Marketing Dept',
+    targetTrack: 'Marketing',
     iconName: 'Clapperboard',
     internRole: 'Graphic Designer, CapCut, Threads & Partnership',
     summary:
@@ -836,6 +839,7 @@ export const INTERN_PROJECTS: InternProject[] = [
     id: 'career-readiness-cohort',
     title: 'Program Onboarding, CV Clinic & Community Experience',
     category: 'HR, Ops & Finance',
+    targetTrack: 'HR',
     iconName: 'CalendarCheck2',
     internRole: 'Talent Acquisition, L&D, Event & Finance Officer',
     summary:
